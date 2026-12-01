@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="SQLingo: intensivo de SQL (MySQL) em 7 dias, gamificado, com correção automática.">
+<meta name="description" content="SQLingo: aprenda SQL (MySQL) com trilhas gamificadas e correção automática.">
 <meta charset="utf-8">
 <title>SQLingo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -83,6 +83,65 @@
   .ex-left .dp-table .tscroll{max-height:none}
   .lesson .ex-left{max-height:calc(100vh - 180px)}
 }
+/* Trilhas e progresso */
+.tswitch{display:inline-flex;align-items:center;gap:8px;padding:0;text-align:left;color:var(--fg-2)}
+.tswitch span{font-size:11px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-ink);letter-spacing:.06em}
+.tswitch:hover span{background:var(--accent);color:var(--on-accent)}
+.tprog{margin-top:8px;padding:16px;display:grid;gap:12px}
+.tp-top{display:flex;align-items:center;gap:14px}
+.tp-pct{flex:none;display:grid;line-height:1}
+.tp-pct b{font-family:var(--display);font-weight:400;font-size:44px;font-variant-numeric:tabular-nums}
+.tp-pct span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2);margin-top:4px}
+.tp-txt{min-width:0;display:grid;gap:2px}
+.tp-txt b{font-size:15px;line-height:1.3}
+.tp-txt span{font-size:13px;color:var(--fg-2)}
+.tsegs{display:flex;gap:4px}
+.tseg{flex:1;height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;position:relative}
+.tseg i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .8s var(--ios)}
+.tseg.full i{background:var(--brand)}
+.tseg.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--accent)}
+.tp-rule{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--fg-2);line-height:1.45}
+.tp-rule svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--accent-ink)}
+.pgroup{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}
+.pgroup:first-child{margin-top:0}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.howto .card{padding:14px;display:grid;gap:4px;align-content:start}
+.howto .hn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--display);font-size:15px;margin-bottom:4px}
+.howto b{font-size:14.5px}
+.howto span:not(.hn){font-size:13px;color:var(--fg-2)}
+.segn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:6px;background:var(--surface-2);font-size:11px;margin-right:2px}
+.seg button.on .segn{background:var(--accent);color:var(--on-accent)}
+.tcard-mini{padding:14px;display:grid;gap:10px}
+.tcard-mini b{display:block;font-size:15px}
+.tcard-mini .muted{display:block;font-size:12.5px}
+.tcard-mini .eyebrow{font-size:10.5px}
+.picker{position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;opacity:0;transform:scale(1.03);transition:opacity .45s var(--ease),transform .55s var(--ios);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.picker.on{opacity:1;transform:none}
+.pk-in{max-width:880px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));display:grid;gap:20px}
+.pk-head h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,10vw,76px);line-height:.92;text-transform:uppercase;margin-top:6px}
+.pk-head p{margin-top:10px;color:var(--fg-2);font-size:15.5px;max-width:52ch}
+.tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tcard{position:relative;min-width:0;width:100%;display:grid;gap:10px;align-content:start;text-align:left;padding:20px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--surface-2);transition:transform .3s var(--spring),box-shadow .25s,background .25s}
+.tcard:hover{transform:translateY(-2px)}
+.tcard:active{transform:scale(.98)}
+.tcard.sel{box-shadow:inset 0 0 0 2.5px var(--accent),0 4px 0 var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.tcard h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.tcard p{font-size:14.5px;color:var(--fg-2)}
+.tc-tags{display:flex;flex-wrap:wrap;gap:6px;padding-right:36px}
+.tc-mods{display:flex;flex-wrap:wrap;gap:5px}
+.tc-mods i{font-style:normal;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.tc-check{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line);color:transparent;transition:all .3s var(--spring)}
+.tc-check svg{width:16px;height:16px}
+.tcard.sel .tc-check{background:var(--accent);box-shadow:none;color:var(--on-accent);transform:scale(1.08)}
+.tc-prog{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:12px;color:var(--fg-2)}
+.tc-prog .bar{height:6px}
+.pk-foot{display:grid;gap:10px;position:sticky;bottom:0;padding:14px 0 6px;background:linear-gradient(transparent,var(--bg) 30%)}
+.pk-foot .btn{padding:16px;font-size:16px}
+.pk-foot .btn.bump{animation:bump .45s var(--spring)}
+.pk-link{font-size:14px;color:var(--fg-2);padding:6px}
+.pk-link b{color:var(--accent-ink)}
+.pk-note{text-align:center;font-size:13px}
+@media (max-width:640px){ .tcards{grid-template-columns:minmax(0,1fr)} .howto{grid-template-columns:minmax(0,1fr)} .tcard h3{font-size:26px} }
 /* Nuvem */
 .cloud-chip{cursor:pointer;transition:transform .2s var(--ease)}
 .cloud-chip:active{transform:scale(.94)}
@@ -194,7 +253,9 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .resume .go{margin-left:auto;opacity:.8}
 
 .path{position:relative;padding-block:12px 4px;display:flex;flex-direction:column;align-items:center;gap:22px}
-.node-row{display:flex;align-items:center;gap:14px;width:100%;justify-content:center;transition:transform .5s var(--ios)}
+.node-row{display:flex;align-items:center;gap:14px;width:100%;justify-content:center;transform:translateX(calc(var(--x,0)*1px));transition:transform .5s var(--ios)}
+.path{overflow-x:clip}
+@media (max-width:520px){ .node-row{transform:translateX(calc(var(--x,0)*.45px))} .cloud-banner{flex-wrap:wrap} .cloud-banner>div{flex:1 1 calc(100% - 100px)} .cloud-banner .btn{margin-left:50px} }
 .node{position:relative;width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-items:center;transition:transform .25s var(--spring)}
 .node:active{transform:scale(.92)}
 .node .disc{position:absolute;inset:8px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line),0 5px 0 var(--surface-2);display:grid;place-items:center}
@@ -704,7 +765,7 @@ const EXS = {
  {id:'d1e11', lvl:1, type:'quiz', t:'Interprete a consulta', q:'Quantas linhas retorna?<pre class="code">SELECT produto\nFROM produtos\nWHERE estoque BETWEEN 100 AND 200;</pre>', opts:['1','2','3','4'], a:2, ex:'Tinta (200), Alumínio (100) e Resina (150). O BETWEEN inclui os dois limites.'},
  {id:'d1e12', lvl:2, t:'Abaixo do estoque mínimo', p:'Liste <code>produto</code>, <code>estoque</code> e <code>estoque_minimo</code> dos produtos cujo estoque está <b>abaixo do mínimo</b>.', sol:'SELECT produto, estoque, estoque_minimo\nFROM produtos\nWHERE estoque < estoque_minimo;', req:[], hint:'Você pode comparar uma coluna com outra coluna.', ex:'O WHERE não compara só com números fixos: <code>estoque &lt; estoque_minimo</code> é avaliado linha a linha.'},
  {id:'d1e13', lvl:2, t:'Valor em estoque', p:'Mostre <code>produto</code> e o valor em estoque (<code>estoque * preco</code>) como <code>valor_estoque</code>, apenas dos produtos com valor de <b>pelo menos R$ 5.000</b>.', sol:'SELECT produto, estoque * preco AS valor_estoque\nFROM produtos\nWHERE estoque * preco >= 5000;', req:[], hint:'"Pelo menos" = maior ou igual. No WHERE, repita a conta (o alias ainda não existe lá).', ex:'Papel e Tinta valem exatamente R$ 5.000 e só entram com &gt;=.'},
- {id:'d1e14', lvl:3, t:'Desafio final do Dia 1', p:`Produtos que:${ul(['Sejam de <b>Matéria-prima ou Embalagem</b>','Tenham fornecedor cadastrado','Preço <b>entre 3 e 15</b>','Nome que <b>não</b> comece com "Pap"'])}Mostre <code>produto</code>, <code>categoria</code> e <code>preco</code>.`, sol:"SELECT produto, categoria, preco\nFROM produtos\nWHERE categoria IN ('Matéria-prima', 'Embalagem')\n  AND fornecedor IS NOT NULL\n  AND preco BETWEEN 3 AND 15\n  AND produto NOT LIKE 'Pap%';", req:['IN','IS NOT NULL','BETWEEN','NOT LIKE'], hint:'NOT LIKE existe e funciona como o LIKE invertido.', ex:'Papel e Papelão passariam nos outros filtros, mas o NOT LIKE os tira. Sobra a Bobina.'},
+ {id:'d1e14', lvl:3, t:'Desafio final: filtros', p:`Produtos que:${ul(['Sejam de <b>Matéria-prima ou Embalagem</b>','Tenham fornecedor cadastrado','Preço <b>entre 3 e 15</b>','Nome que <b>não</b> comece com "Pap"'])}Mostre <code>produto</code>, <code>categoria</code> e <code>preco</code>.`, sol:"SELECT produto, categoria, preco\nFROM produtos\nWHERE categoria IN ('Matéria-prima', 'Embalagem')\n  AND fornecedor IS NOT NULL\n  AND preco BETWEEN 3 AND 15\n  AND produto NOT LIKE 'Pap%';", req:['IN','IS NOT NULL','BETWEEN','NOT LIKE'], hint:'NOT LIKE existe e funciona como o LIKE invertido.', ex:'Papel e Papelão passariam nos outros filtros, mas o NOT LIKE os tira. Sobra a Bobina.'},
  {id:'d1e15', lvl:2, t:'Exatamente 5 letras', p:'Liste os produtos cujo nome tem <b>exatamente 5 caracteres</b>. Use <code>LIKE</code> com <code>_</code>.', sol:"SELECT produto\nFROM produtos\nWHERE produto LIKE '_____';", req:['LIKE'], hint:'Cada _ representa exatamente um caractere.', ex:"Cinco sublinhados: <code>'_____'</code>. Papel e Tinta."},
 ],
 2: [
@@ -728,7 +789,7 @@ const EXS = {
  {id:'d3e3', lvl:1, t:'Pedidos por status', p:'Mostre cada <code>status</code> e a quantidade de pedidos (<code>qtd</code>).', sol:'SELECT status, COUNT(*) AS qtd\nFROM pedidos_compra\nGROUP BY status;', req:['GROUP BY'], hint:'COUNT(*) + GROUP BY status.', ex:'Cada status vira uma linha do resultado.'},
  {id:'d3e4', lvl:1, t:'Faixa de preços', p:'Mostre o <b>menor</b> (<code>menor_preco</code>) e o <b>maior</b> preço (<code>maior_preco</code>) da tabela produtos.', sol:'SELECT MIN(preco) AS menor_preco, MAX(preco) AS maior_preco\nFROM produtos;', req:['MIN','MAX'], hint:'MIN e MAX na mesma linha.', ex:'Sem GROUP BY, o resultado é uma única linha com o resumo da tabela inteira.'},
  {id:'d3e5', lvl:2, t:'Mais comprados', p:'Mostre <code>id_produto</code> e a quantidade total pedida (<code>total</code>), do maior para o menor total.', sol:'SELECT id_produto, SUM(quantidade) AS total\nFROM pedidos_compra\nGROUP BY id_produto\nORDER BY total DESC;', ord:true, req:['GROUP BY','ORDER BY'], hint:'GROUP BY id_produto, ORDER BY total DESC.', ex:'O Papelão (id 6) lidera com 2.700 unidades.'},
- {id:'d3e6', lvl:2, t:'Consumo médio mensal', p:'Na tabela <code>consumo</code>, mostre <code>id_produto</code> e o consumo médio mensal arredondado a 1 casa (<code>consumo_medio</code>).', sol:'SELECT id_produto, ROUND(AVG(quantidade), 1) AS consumo_medio\nFROM consumo\nGROUP BY id_produto;', req:['AVG','GROUP BY'], hint:'ROUND(AVG(quantidade), 1).', ex:'Esse número é a base do cálculo de cobertura no Dia 7.'},
+ {id:'d3e6', lvl:2, t:'Consumo médio mensal', p:'Na tabela <code>consumo</code>, mostre <code>id_produto</code> e o consumo médio mensal arredondado a 1 casa (<code>consumo_medio</code>).', sol:'SELECT id_produto, ROUND(AVG(quantidade), 1) AS consumo_medio\nFROM consumo\nGROUP BY id_produto;', req:['AVG','GROUP BY'], hint:'ROUND(AVG(quantidade), 1).', ex:'Esse número é a base do cálculo de cobertura na etapa de projeto.'},
  {id:'d3e7', lvl:2, t:'Fornecedores mais ativos', p:'Mostre <code>id_fornecedor</code> e o número de pedidos (<code>pedidos</code>) apenas dos fornecedores com <b>mais de 4 pedidos</b>.', sol:'SELECT id_fornecedor, COUNT(*) AS pedidos\nFROM pedidos_compra\nGROUP BY id_fornecedor\nHAVING COUNT(*) > 4;', req:['HAVING'], hint:'Filtro sobre COUNT = HAVING.', ex:'O Fornecedor 1 tem exatamente 4 pedidos e fica de fora.'},
  {id:'d3e8', lvl:3, t:'WHERE + GROUP BY + HAVING', p:"Considerando só pedidos <b>'Entregue'</b>, mostre <code>id_produto</code> e o valor recebido (<code>quantidade_entregue * valor_unitario</code>) como <code>valor</code>, arredondado a 2 casas, apenas dos produtos com valor <b>acima de R$ 6.000</b>.", sol:"SELECT id_produto, ROUND(SUM(quantidade_entregue * valor_unitario), 2) AS valor\nFROM pedidos_compra\nWHERE status = 'Entregue'\nGROUP BY id_produto\nHAVING SUM(quantidade_entregue * valor_unitario) > 6000;", req:['WHERE','GROUP BY','HAVING'], hint:'WHERE filtra os pedidos; HAVING filtra os produtos já somados.', ex:'É o caso clássico que usa as duas cláusulas na mesma consulta.'},
  {id:'d3e9', lvl:2, type:'fix', t:'Encontre o erro · agregação no WHERE', p:'Objetivo: categorias com estoque total acima de 1.000. A consulta dá erro. Corrija.', start:'SELECT categoria, SUM(estoque) AS estoque_total\nFROM produtos\nWHERE SUM(estoque) > 1000\nGROUP BY categoria;', sol:'SELECT categoria, SUM(estoque) AS estoque_total\nFROM produtos\nGROUP BY categoria\nHAVING SUM(estoque) > 1000;', req:['HAVING'], hint:'O WHERE roda antes de existir qualquer soma.', ex:'Funções de agregação não podem ser usadas no WHERE. Use HAVING depois do GROUP BY.'},
@@ -764,7 +825,7 @@ const EXS = {
  {id:'d5e9', lvl:2, t:'Nova previsão', p:"Para pedidos <b>'Em aberto'</b>, mostre <code>id</code>, <code>data_prevista</code> e uma <code>nova_previsao</code> com <b>5 dias a mais</b>.", sol:"SELECT id, data_prevista, DATE_ADD(data_prevista, INTERVAL 5 DAY) AS nova_previsao\nFROM pedidos_compra\nWHERE status = 'Em aberto';", req:['DATE_ADD|INTERVAL'], hint:'DATE_ADD(data, INTERVAL 5 DAY).', ex:'DATE_ADD também aceita MONTH e YEAR, útil no planejamento de 24 e 48 meses.'},
  {id:'d5e10', lvl:1, type:'quiz', t:'NULL na comparação', q:'Qual o resultado de <code>NULL &gt; 10</code> no SQL?', opts:['Verdadeiro','Falso','NULL (desconhecido)','Erro'], a:2, ex:'Qualquer comparação com NULL resulta em NULL, e o WHERE descarta a linha.'},
  {id:'d5e11', lvl:1, t:'Pedidos de outubro', p:'Liste <code>id</code> e <code>data_pedido</code> dos pedidos feitos em <b>outubro de 2026</b>.', sol:"SELECT id, data_pedido\nFROM pedidos_compra\nWHERE data_pedido BETWEEN '2026-10-01' AND '2026-10-31';", req:[], hint:"BETWEEN '2026-10-01' AND '2026-10-31' ou MONTH(data_pedido) = 10.", ex:'Com colunas DATETIME, prefira data &gt;= início AND data &lt; início do mês seguinte.'},
- {id:'d5e12', lvl:3, t:'OTIF por fornecedor', p:"Para pedidos <b>'Entregue'</b>, mostre o <code>nome</code> do fornecedor, o total de entregas (<code>entregas</code>) e o OTIF % (no prazo <b>e</b> completo), arredondado a 1 casa (<code>otif_pct</code>).", sol:"SELECT f.nome, COUNT(*) AS entregas,\n       ROUND(100.0 * SUM(CASE WHEN pc.data_entrega <= pc.data_prevista\n                               AND pc.quantidade_entregue >= pc.quantidade\n                          THEN 1 ELSE 0 END) / COUNT(*), 1) AS otif_pct\nFROM pedidos_compra pc\nJOIN fornecedores f ON pc.id_fornecedor = f.id\nWHERE pc.status = 'Entregue'\nGROUP BY f.nome;", req:['CASE','JOIN','GROUP BY'], hint:'Junte o OTIF do Dia 7 com o GROUP BY do Dia 3.', ex:'Mostra quem entrega bem e quem precisa de conversa.'},
+ {id:'d5e12', lvl:3, t:'OTIF por fornecedor', p:"Para pedidos <b>'Entregue'</b>, mostre o <code>nome</code> do fornecedor, o total de entregas (<code>entregas</code>) e o OTIF % (no prazo <b>e</b> completo), arredondado a 1 casa (<code>otif_pct</code>).", sol:"SELECT f.nome, COUNT(*) AS entregas,\n       ROUND(100.0 * SUM(CASE WHEN pc.data_entrega <= pc.data_prevista\n                               AND pc.quantidade_entregue >= pc.quantidade\n                          THEN 1 ELSE 0 END) / COUNT(*), 1) AS otif_pct\nFROM pedidos_compra pc\nJOIN fornecedores f ON pc.id_fornecedor = f.id\nWHERE pc.status = 'Entregue'\nGROUP BY f.nome;", req:['CASE','JOIN','GROUP BY'], hint:'Junte o cálculo de OTIF com o GROUP BY por fornecedor.', ex:'Mostra quem entrega bem e quem precisa de conversa.'},
  {id:'d5e13', lvl:2, t:'Fornecedor ou aviso', p:"Mostre <code>produto</code> e o <code>nome</code> do fornecedor via LEFT JOIN, trocando NULL por <b>'Sem fornecedor'</b>. Chame a coluna de <code>fornecedor</code>.", sol:"SELECT p.produto, COALESCE(f.nome, 'Sem fornecedor') AS fornecedor\nFROM produtos p\nLEFT JOIN fornecedores f ON p.id_fornecedor = f.id;", req:['LEFT JOIN','COALESCE|IFNULL'], hint:'COALESCE(f.nome, …).', ex:'LEFT JOIN + COALESCE é a combinação padrão de relatórios.'},
 ],
 6: [
@@ -785,7 +846,7 @@ const EXS = {
  {id:'d7e1', lvl:1, t:'Lead time médio geral', p:"Calcule o lead time médio (dias entre pedido e entrega) dos pedidos <b>'Entregue'</b>, com 1 casa, como <code>lead_time_medio</code>.", sol:"SELECT ROUND(AVG(DATEDIFF(data_entrega, data_pedido)), 1) AS lead_time_medio\nFROM pedidos_compra\nWHERE status = 'Entregue';", req:['AVG','DATEDIFF'], hint:'AVG(DATEDIFF(…)).', ex:'10 dias em média.'},
  {id:'d7e2', lvl:2, t:'Lead time por fornecedor', p:"Mostre o <code>nome</code> do fornecedor e o lead time médio (<code>lead_time</code>, 1 casa) dos pedidos entregues, do mais lento para o mais rápido.", sol:"SELECT f.nome, ROUND(AVG(DATEDIFF(pc.data_entrega, pc.data_pedido)), 1) AS lead_time\nFROM pedidos_compra pc\nJOIN fornecedores f ON pc.id_fornecedor = f.id\nWHERE pc.status = 'Entregue'\nGROUP BY f.nome\nORDER BY lead_time DESC;", ord:true, req:['JOIN','GROUP BY'], hint:'JOIN + GROUP BY + ORDER BY.', ex:'O Fornecedor C demora mais de 17 dias em média.'},
  {id:'d7e3', lvl:2, t:'Pedidos emitidos por mês', p:"Excluindo cancelados, mostre o mês (<code>mes</code>, formato 2026-09), o número de pedidos (<code>pedidos</code>) e o valor pedido (<code>quantidade * valor_unitario</code>, 2 casas, <code>valor</code>), em ordem cronológica.", sol:"SELECT DATE_FORMAT(data_pedido, '%Y-%m') AS mes, COUNT(*) AS pedidos,\n       ROUND(SUM(quantidade * valor_unitario), 2) AS valor\nFROM pedidos_compra\nWHERE status <> 'Cancelado'\nGROUP BY DATE_FORMAT(data_pedido, '%Y-%m')\nORDER BY mes;", ord:true, req:['DATE_FORMAT','GROUP BY'], hint:"DATE_FORMAT(data_pedido, '%Y-%m').", ex:'Pronto para um gráfico de linha no Power BI.'},
- {id:'d7e4', lvl:3, t:'Atrasos em aberto com fornecedor', p:"Pedidos <b>'Em aberto'</b> com data prevista anterior a hoje: mostre <code>id</code>, <code>produto</code>, <code>nome</code> do fornecedor e <code>dias_atraso</code> até <code>CURDATE()</code>.", sol:"SELECT pc.id, p.produto, f.nome, DATEDIFF(CURDATE(), pc.data_prevista) AS dias_atraso\nFROM pedidos_compra pc\nJOIN produtos p ON pc.id_produto = p.id\nJOIN fornecedores f ON pc.id_fornecedor = f.id\nWHERE pc.status = 'Em aberto'\n  AND pc.data_prevista < CURDATE();", req:['JOIN','CURDATE'], hint:'Combine os JOINs do Dia 4 com as datas do Dia 5.', ex:'Tinta e Verniz, ambos do Fornecedor B.'},
+ {id:'d7e4', lvl:3, t:'Atrasos em aberto com fornecedor', p:"Pedidos <b>'Em aberto'</b> com data prevista anterior a hoje: mostre <code>id</code>, <code>produto</code>, <code>nome</code> do fornecedor e <code>dias_atraso</code> até <code>CURDATE()</code>.", sol:"SELECT pc.id, p.produto, f.nome, DATEDIFF(CURDATE(), pc.data_prevista) AS dias_atraso\nFROM pedidos_compra pc\nJOIN produtos p ON pc.id_produto = p.id\nJOIN fornecedores f ON pc.id_fornecedor = f.id\nWHERE pc.status = 'Em aberto'\n  AND pc.data_prevista < CURDATE();", req:['JOIN','CURDATE'], hint:'Combine os JOINs com as funções de data.', ex:'Tinta e Verniz, ambos do Fornecedor B.'},
  {id:'d7e5', lvl:3, t:'Risco de ruptura', p:'Liste <code>produto</code> e <code>cobertura</code> (estoque ÷ consumo médio mensal, 2 casas) dos produtos com cobertura <b>menor que 1,2 mês</b>.', sol:'WITH c AS (\n    SELECT id_produto, AVG(quantidade) AS media\n    FROM consumo\n    GROUP BY id_produto\n)\nSELECT p.produto, ROUND(p.estoque / c.media, 2) AS cobertura\nFROM produtos p\nJOIN c ON c.id_produto = p.id\nWHERE p.estoque / c.media < 1.2;', req:['AVG'], hint:'Calcule a média numa CTE e filtre a divisão.', ex:'Cinco materiais acabam em menos de 5 semanas.'},
  {id:'d7e6', lvl:3, t:'Participação no estoque', p:'Mostre <code>categoria</code>, o valor em estoque (<code>valor</code>) e o % sobre o total (<code>pct</code>, 1 casa).', sol:'SELECT categoria, SUM(estoque * preco) AS valor,\n       ROUND(100.0 * SUM(estoque * preco) / (SELECT SUM(estoque * preco) FROM produtos), 1) AS pct\nFROM produtos\nGROUP BY categoria;', req:['GROUP BY'], hint:'Divida pelo total geral, obtido com uma subquery (ou SUM(…) OVER ()).', ex:'Químicos concentram mais de 40% do valor parado em estoque.'},
  {id:'d7e7', lvl:3, t:'Curva ABC de compras', p:"Com base no valor recebido de pedidos 'Entregue' (<code>quantidade_entregue * valor_unitario</code>) por produto, mostre <code>produto</code>, <code>valor</code> (2 casas) e <code>classe</code>: <b>'A'</b> acima de 8.000, <b>'B'</b> acima de 5.500, senão <b>'C'</b>.", sol:"WITH v AS (\n    SELECT id_produto, SUM(quantidade_entregue * valor_unitario) AS valor\n    FROM pedidos_compra\n    WHERE status = 'Entregue'\n    GROUP BY id_produto\n)\nSELECT p.produto, ROUND(v.valor, 2) AS valor,\n  CASE WHEN v.valor > 8000 THEN 'A'\n       WHEN v.valor > 5500 THEN 'B'\n       ELSE 'C' END AS classe\nFROM v\nJOIN produtos p ON p.id = v.id_produto;", req:['CASE'], hint:'CTE com a soma por produto + CASE.', ex:'Papel e Verniz são classe A: merecem negociação mais forte.'},
@@ -795,6 +856,158 @@ const EXS = {
  {id:'d7e11', lvl:3, t:'Painel de reposição', p:`Monte a consulta final do painel com <code>produto</code>, <code>estoque</code>, <code>cobertura</code> (2 casas), <code>fornecedor</code> (nome ou 'Sem fornecedor') e <code>acao</code>:${ul(["<b>'Comprar urgente'</b> se estoque &lt; estoque_minimo","<b>'Atenção'</b> se cobertura &lt; 1,5","<b>'OK'</b> nos demais"])}Ordene pela cobertura (menor primeiro); empate por produto.`, sol:"WITH c AS (\n    SELECT id_produto, AVG(quantidade) AS media\n    FROM consumo\n    GROUP BY id_produto\n)\nSELECT p.produto, p.estoque,\n       ROUND(p.estoque / c.media, 2) AS cobertura,\n       COALESCE(f.nome, 'Sem fornecedor') AS fornecedor,\n       CASE WHEN p.estoque < p.estoque_minimo THEN 'Comprar urgente'\n            WHEN p.estoque / c.media < 1.5 THEN 'Atenção'\n            ELSE 'OK' END AS acao\nFROM produtos p\nJOIN c ON c.id_produto = p.id\nLEFT JOIN fornecedores f ON p.id_fornecedor = f.id\nORDER BY cobertura, p.produto;", ord:true, req:['WITH','LEFT JOIN','CASE','COALESCE|IFNULL'], hint:'CTE de consumo + JOIN produtos + LEFT JOIN fornecedores + CASE.', ex:'Essa é uma consulta de verdade: alimenta um painel que a diretoria consegue ler em 10 segundos.'},
  {id:'d7e12', lvl:2, t:'View para o Power BI', p:'Crie uma view <code>vw_reposicao</code> com <code>produto</code>, <code>estoque</code> e <code>estoque_minimo</code> dos produtos abaixo do mínimo e, na mesma resposta, consulte essa view com <code>SELECT * FROM vw_reposicao;</code>.', sol:'CREATE VIEW vw_reposicao AS\nSELECT produto, estoque, estoque_minimo\nFROM produtos\nWHERE estoque < estoque_minimo;\n\nSELECT * FROM vw_reposicao;', req:['CREATE VIEW'], hint:'CREATE VIEW nome AS SELECT …; depois SELECT * FROM nome;', ex:'No Power BI, a view aparece como uma tabela e a regra fica centralizada no banco.'},
 ]};
+
+/* ---------------- MÓDULOS NOVOS (trilha Do básico ao avançado) ---------------- */
+Object.assign(LESSONS, {
+8: [
+ {t:'teach', title:'Banco, tabela, linha e coluna', body:`<p>Um <b>banco de dados</b> guarda informações organizadas em <b>tabelas</b>. Cada tabela tem <b>colunas</b> (o tipo de informação, como <code>produto</code> ou <code>preco</code>) e <b>linhas</b> (cada registro, como o Papel ou a Tinta).</p>${ul(['<b>Tabela</b>: <code>fornecedores</code>','<b>Coluna</b>: <code>cidade</code>','<b>Linha</b>: Fornecedor A, Jundiaí, SP, 7 dias'])}<p>Execute para ver a tabela de fornecedores inteira.</p>`, code:'SELECT *\nFROM fornecedores;'},
+ {t:'teach', title:'Escolhendo colunas', body:`<p>Liste as colunas separadas por <b>vírgula</b>, na ordem em que quer ver. Esquecer a vírgula é um erro clássico: <code>SELECT produto preco</code> faz o banco entender que <code>preco</code> é um apelido para <code>produto</code>.</p>`, code:'SELECT nome, cidade, uf\nFROM fornecedores;'},
+ {t:'teach', title:'Apelidos com AS', body:`<p><code>AS</code> renomeia a coluna no resultado. Use nomes claros, sem espaço e sem acento: é assim que eles aparecem no Excel e no Power BI.</p>`, code:'SELECT nome AS fornecedor,\n       prazo_medio_dias AS prazo\nFROM fornecedores;'},
+ {t:'teach', title:'Contas no SELECT', body:`<p>Você pode fazer contas com as colunas: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>. O banco calcula linha por linha.</p><div class="callout"><b>Boa prática:</b> termine cada consulta com <code>;</code> e escreva comentários com <code>--</code> para explicar o que ela faz.</div>`, code:'-- quanto cada produto tem acima do mínimo\nSELECT produto,\n       estoque - estoque_minimo AS folga\nFROM produtos;'},
+ {t:'ex', ex:{id:'l8a', lvl:1, t:'Todos os fornecedores', p:'Mostre <b>todas as colunas</b> da tabela <code>fornecedores</code>.', sol:'SELECT *\nFROM fornecedores;', req:[], hint:'SELECT * FROM nome_da_tabela.', ex:'O * traz todas as colunas, na ordem em que foram criadas.'}},
+ {t:'ex', ex:{id:'l8b', lvl:1, t:'Só o que importa', p:'Mostre apenas <code>nome</code> e <code>prazo_medio_dias</code> dos fornecedores.', sol:'SELECT nome, prazo_medio_dias\nFROM fornecedores;', req:[], hint:'Separe as colunas com vírgula.', ex:'Selecionar só o necessário deixa o relatório mais leve e claro.'}},
+ {t:'ex', ex:{id:'l8c', lvl:2, t:'Valor unitário com apelido', p:'Mostre <code>produto</code> e o preço com o nome <code>preco_unitario</code>.', sol:'SELECT produto, preco AS preco_unitario\nFROM produtos;', req:['AS'], hint:'coluna AS novo_nome', ex:'O apelido só muda o nome no resultado; a tabela continua igual.'}},
+ {t:'quiz', id:'l8q1', name:'Teste rápido', q:'Em <code>SELECT produto preco FROM produtos;</code> (sem vírgula), o que acontece?', opts:['Mostra produto e preco','Dá erro sempre','Mostra só produto, com o nome "preco"','Mostra só preco'], a:2, ex:'Sem vírgula, a segunda palavra vira apelido da primeira. Por isso a vírgula é tão importante.'},
+],
+9: [
+ {t:'teach', title:'Revisão: OVER', body:`<p>Funções de janela calculam sobre um grupo de linhas <b>sem juntar</b> as linhas. Dentro do <code>OVER ( )</code>:</p>${ul(['<code>PARTITION BY</code>: divide em grupos (como o GROUP BY, mas sem agrupar)','<code>ORDER BY</code>: define a ordem dentro do grupo','Quadro (<code>ROWS BETWEEN …</code>): quais linhas entram na conta'])}`},
+ {t:'teach', title:'ROW_NUMBER, RANK e DENSE_RANK', body:`<p>Com empate em 10, 10 e 8:</p><table class="ktable"><tr><th>Função</th><th>Resultado</th></tr><tr><td><code>ROW_NUMBER()</code></td><td>1, 2, 3 (nunca repete)</td></tr><tr><td><code>RANK()</code></td><td>1, 1, 3 (pula posição)</td></tr><tr><td><code>DENSE_RANK()</code></td><td>1, 1, 2 (não pula)</td></tr></table>`, code:'SELECT produto, estoque * preco AS valor,\n       ROW_NUMBER() OVER (ORDER BY estoque * preco DESC) AS rn,\n       RANK()       OVER (ORDER BY estoque * preco DESC) AS rk,\n       DENSE_RANK() OVER (ORDER BY estoque * preco DESC) AS drk\nFROM produtos;'},
+ {t:'teach', title:'LAG e LEAD', body:`<p><code>LAG(coluna)</code> pega o valor da <b>linha anterior</b>; <code>LEAD(coluna)</code>, o da <b>próxima</b>. Perfeitos para comparar mês a mês.</p>`, code:"SELECT mes, quantidade,\n       LAG(quantidade)  OVER (ORDER BY mes) AS mes_anterior,\n       LEAD(quantidade) OVER (ORDER BY mes) AS proximo_mes\nFROM consumo\nWHERE id_produto = 1;"},
+ {t:'teach', title:'Quadros e média móvel', body:`<p>O quadro diz quais linhas entram no cálculo. <code>ROWS BETWEEN 1 PRECEDING AND CURRENT ROW</code> = a linha atual e a anterior: uma <b>média móvel de 2 meses</b>.</p><div class="callout"><b>Outras:</b> <code>NTILE(n)</code> divide em n grupos; <code>FIRST_VALUE()</code> pega o primeiro valor da janela.</div>`, code:'SELECT id_produto, mes, quantidade,\n       AVG(quantidade) OVER (PARTITION BY id_produto ORDER BY mes\n                             ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS media_movel\nFROM consumo\nWHERE id_produto IN (1, 2);'},
+ {t:'ex', ex:{id:'l9a', lvl:2, t:'Ranking sem buracos', p:'Mostre <code>produto</code>, <code>valor</code> (estoque × preço) e <code>posicao</code> usando <code>DENSE_RANK()</code> do maior para o menor valor.', sol:'SELECT produto, estoque * preco AS valor,\n       DENSE_RANK() OVER (ORDER BY estoque * preco DESC) AS posicao\nFROM produtos;', req:['DENSE_RANK'], hint:'DENSE_RANK() OVER (ORDER BY … DESC)', ex:'Papel e Tinta empatam em 2º e o próximo é 3º, sem pular.'}},
+ {t:'ex', ex:{id:'l9b', lvl:2, t:'Mês anterior', p:'Para o <b>Papelão</b> (id_produto = 6), mostre <code>mes</code>, <code>quantidade</code> e o consumo do mês anterior como <code>anterior</code>.', sol:'SELECT mes, quantidade,\n       LAG(quantidade) OVER (ORDER BY mes) AS anterior\nFROM consumo\nWHERE id_produto = 6;', req:['LAG'], hint:'LAG(quantidade) OVER (ORDER BY mes)', ex:'Em setembro não existe mês anterior, então o LAG retorna NULL.'}},
+ {t:'ex', ex:{id:'l9c', lvl:3, t:'Média móvel', p:'Para o <b>Verniz</b> (id_produto = 10), mostre <code>mes</code>, <code>quantidade</code> e a média móvel de 2 meses (<code>media_movel</code>, 1 casa).', sol:'SELECT mes, quantidade,\n       ROUND(AVG(quantidade) OVER (ORDER BY mes ROWS BETWEEN 1 PRECEDING AND CURRENT ROW), 1) AS media_movel\nFROM consumo\nWHERE id_produto = 10;', req:['ROWS BETWEEN'], hint:'ROWS BETWEEN 1 PRECEDING AND CURRENT ROW', ex:'A média móvel suaviza variações e ajuda no planejamento de compras.'}},
+ {t:'quiz', id:'l9q1', name:'Teste rápido', q:'Com os valores 50, 50 e 30 em ordem decrescente, qual a posição do 30 com <code>RANK()</code>?', opts:['1','2','3','4'], a:2, ex:'RANK pula posições depois de um empate: 1, 1, 3. Com DENSE_RANK seria 2.'},
+],
+10: [
+ {t:'teach', title:'EXISTS e NOT EXISTS', body:`<p><code>EXISTS</code> pergunta: "existe <b>pelo menos uma</b> linha que atende?". Para no primeiro achado, por isso costuma ser rápido. E, diferente do <code>NOT IN</code>, o <code>NOT EXISTS</code> não sofre com NULL.</p>`, code:"SELECT f.nome\nFROM fornecedores f\nWHERE EXISTS (SELECT 1\n              FROM pedidos_compra pc\n              WHERE pc.id_fornecedor = f.id\n                AND pc.status = 'Em aberto');"},
+ {t:'teach', title:'Subquery correlacionada', body:`<p>É uma subquery que usa uma coluna da consulta de fora. Ela é recalculada <b>para cada linha</b>. Exemplo: comparar cada produto com a média <b>da própria categoria</b>.</p>`, code:'SELECT p.produto, p.categoria, p.preco\nFROM produtos p\nWHERE p.preco > (SELECT AVG(p2.preco)\n                 FROM produtos p2\n                 WHERE p2.categoria = p.categoria);'},
+ {t:'teach', title:'Pivot com CASE', body:`<p>Transforma linhas em colunas: cada mês vira uma coluna. É exatamente o formato que a diretoria gosta de ver.</p>`, code:"SELECT id_produto,\n  SUM(CASE WHEN mes = '2026-09-01' THEN quantidade ELSE 0 END) AS setembro,\n  SUM(CASE WHEN mes = '2026-10-01' THEN quantidade ELSE 0 END) AS outubro,\n  SUM(CASE WHEN mes = '2026-11-01' THEN quantidade ELSE 0 END) AS novembro\nFROM consumo\nGROUP BY id_produto;"},
+ {t:'teach', title:'CTE recursiva, INTERSECT e EXCEPT', body:`<p><code>WITH RECURSIVE</code> repete uma consulta até uma condição parar. Serve para gerar sequências (datas, números) e percorrer hierarquias.</p><p><code>INTERSECT</code> traz o que está nas <b>duas</b> consultas; <code>EXCEPT</code>, o que está na primeira e <b>não</b> na segunda. No MySQL, disponíveis a partir da versão 8.0.31.</p>`, code:"WITH RECURSIVE dias AS (\n    SELECT DATE('2026-12-01') AS dia\n    UNION ALL\n    SELECT DATE_ADD(dia, INTERVAL 1 DAY) FROM dias WHERE dia < '2026-12-05'\n)\nSELECT dia FROM dias;"},
+ {t:'ex', ex:{id:'l10a', lvl:2, t:'Quem tem pedido em aberto', p:"Usando <code>EXISTS</code>, liste o <code>nome</code> dos fornecedores com algum pedido <b>'Em aberto'</b>.", sol:"SELECT f.nome\nFROM fornecedores f\nWHERE EXISTS (SELECT 1 FROM pedidos_compra pc\n              WHERE pc.id_fornecedor = f.id AND pc.status = 'Em aberto');", req:['EXISTS'], hint:'A subquery precisa ligar pc.id_fornecedor ao f.id de fora.', ex:'Sem a ligação f.id, o EXISTS seria verdadeiro para todos.'}},
+ {t:'ex', ex:{id:'l10b', lvl:3, t:'Acima da média da categoria', p:'Liste <code>produto</code>, <code>categoria</code> e <code>preco</code> dos produtos com preço acima da média <b>da própria categoria</b>.', sol:'SELECT p.produto, p.categoria, p.preco\nFROM produtos p\nWHERE p.preco > (SELECT AVG(p2.preco) FROM produtos p2 WHERE p2.categoria = p.categoria);', req:['SELECT.*\\(\\s*SELECT'], reqLabel:['subquery'], hint:'Use aliases diferentes dentro e fora (p e p2).', ex:'Cada categoria tem sua própria média: 16,75, 24,50 e 7,50.'}},
+ {t:'ex', ex:{id:'l10c', lvl:2, t:'Consumo em colunas', p:"Monte o pivot de consumo: <code>id_produto</code>, <code>setembro</code>, <code>outubro</code> e <code>novembro</code>.", sol:"SELECT id_produto,\n  SUM(CASE WHEN mes = '2026-09-01' THEN quantidade ELSE 0 END) AS setembro,\n  SUM(CASE WHEN mes = '2026-10-01' THEN quantidade ELSE 0 END) AS outubro,\n  SUM(CASE WHEN mes = '2026-11-01' THEN quantidade ELSE 0 END) AS novembro\nFROM consumo\nGROUP BY id_produto;", req:['CASE','GROUP BY'], hint:'Um SUM(CASE …) por mês.', ex:'Cada CASE "separa" o valor de um mês numa coluna própria.'}},
+ {t:'quiz', id:'l10q1', name:'Teste rápido', q:'Se a subquery retornar algum <code>NULL</code>, qual destas pode não trazer nenhuma linha?', opts:['NOT EXISTS','NOT IN','EXISTS','IN'], a:1, ex:'x NOT IN (1, NULL) nunca é verdadeiro. NOT EXISTS não tem esse problema.'},
+],
+11: [
+ {t:'teach', title:'INSERT: incluir dados', body:`<p>Adiciona linhas. Sempre informe as colunas: o comando fica claro e não quebra se a tabela ganhar colunas novas.</p><div class="callout"><b>No SQLingo</b> cada execução começa com o banco original, então você pode testar à vontade.</div>`, code:"INSERT INTO fornecedores (id, nome, cidade, uf, prazo_medio_dias)\nVALUES (6, 'Fornecedor F', 'Joinville', 'SC', 8);\n\nSELECT * FROM fornecedores;"},
+ {t:'teach', title:'UPDATE: alterar dados', body:`<p>Muda valores de linhas existentes. <b>Nunca esqueça o WHERE</b>: sem ele, <b>todas</b> as linhas são alteradas.</p><div class="callout"><b>Hábito de profissional:</b> antes do UPDATE, rode um SELECT com o mesmo WHERE para ver exatamente quais linhas serão afetadas.</div>`, code:"UPDATE produtos\nSET estoque = 120\nWHERE produto = 'Solvente';\n\nSELECT produto, estoque FROM produtos;"},
+ {t:'teach', title:'DELETE: remover dados', body:`<p>Apaga linhas. A mesma regra vale: <b>sempre com WHERE</b>. Em muitas empresas, nem se apaga: marca-se um status (por exemplo, 'Cancelado').</p>`, code:"DELETE FROM pedidos_compra\nWHERE status = 'Cancelado';\n\nSELECT id, status FROM pedidos_compra;"},
+ {t:'teach', title:'Transações', body:`<p>Uma transação agrupa comandos: ou <b>todos</b> valem, ou <b>nenhum</b>.</p><pre class="code">START TRANSACTION;
+UPDATE produtos SET estoque = estoque - 100 WHERE id = 1;
+UPDATE produtos SET estoque = estoque + 100 WHERE id = 3;
+COMMIT;   -- confirma
+-- ROLLBACK; desfaz tudo desde o START</pre><div class="callout"><b>No trabalho:</b> não rode UPDATE ou DELETE em produção sem autorização. Comece só com SELECT.</div>`},
+ {t:'ex', ex:{id:'l11a', lvl:1, t:'Novo fornecedor', p:"Inclua o fornecedor <b>id 6</b>, <b>'Fornecedor F'</b>, de <b>'Joinville'</b>, <b>'SC'</b>, com prazo de <b>8</b> dias.", sol:"INSERT INTO fornecedores (id, nome, cidade, uf, prazo_medio_dias)\nVALUES (6, 'Fornecedor F', 'Joinville', 'SC', 8);", check:'SELECT * FROM fornecedores;', req:['INSERT'], hint:'INSERT INTO tabela (colunas) VALUES (valores);', ex:'A conferência mostra a tabela fornecedores depois do seu comando.'}},
+ {t:'ex', ex:{id:'l11b', lvl:2, t:'Corrigir um estoque', p:"O inventário mostrou que o <b>Solvente</b> tem <b>120</b> unidades. Atualize só ele.", sol:"UPDATE produtos\nSET estoque = 120\nWHERE produto = 'Solvente';", check:'SELECT id, produto, estoque FROM produtos;', req:['UPDATE','WHERE'], hint:"UPDATE produtos SET … WHERE produto = 'Solvente';", ex:'A conferência mostra todos os produtos, para garantir que nenhum outro mudou.'}},
+ {t:'quiz', id:'l11q1', name:'Teste rápido', q:'Você rodou <code>START TRANSACTION</code>, dois <code>UPDATE</code> e percebeu um erro. O que desfaz tudo?', opts:['COMMIT','ROLLBACK','DELETE','DROP'], a:1, ex:'ROLLBACK desfaz tudo desde o início da transação. COMMIT confirmaria.'},
+],
+12: [
+ {t:'teach', title:'CREATE TABLE', body:`<p>Cria uma tabela definindo colunas e tipos:</p><table class="ktable"><tr><td><code>INT</code></td><td>Números inteiros</td></tr><tr><td><code>DECIMAL(10,2)</code></td><td>Dinheiro (exato, 2 casas)</td></tr><tr><td><code>VARCHAR(60)</code></td><td>Texto de até 60 caracteres</td></tr><tr><td><code>DATE</code> / <code>DATETIME</code></td><td>Datas</td></tr></table>`, code:"CREATE TABLE armazens (\n    id INT PRIMARY KEY,\n    nome VARCHAR(60) NOT NULL,\n    cidade VARCHAR(60)\n);\nINSERT INTO armazens VALUES (1, 'CD Jundiaí', 'Jundiaí');\nSELECT * FROM armazens;"},
+ {t:'teach', title:'Chaves e restrições', body:`${ul(['<code>PRIMARY KEY</code>: identifica cada linha (única e não nula)','<code>FOREIGN KEY … REFERENCES</code>: garante que o valor exista na outra tabela','<code>NOT NULL</code>: obrigatório','<code>DEFAULT</code>: valor quando nada é informado','<code>UNIQUE</code>: não pode repetir'])}`},
+ {t:'teach', title:'ALTER TABLE e índices', body:`<p><code>ALTER TABLE</code> muda uma tabela que já existe, por exemplo adicionando uma coluna. Um <b>índice</b> é como o índice de um livro: acelera buscas em colunas muito usadas no <code>WHERE</code> e no <code>JOIN</code>, mas ocupa espaço e deixa INSERT e UPDATE um pouco mais lentos.</p>`, code:"ALTER TABLE produtos ADD COLUMN unidade VARCHAR(10) DEFAULT 'un';\nCREATE INDEX idx_pedidos_status ON pedidos_compra (status);\n\nSELECT produto, unidade FROM produtos;"},
+ {t:'ex', ex:{id:'l12a', lvl:2, t:'Tabela de armazéns', p:"Crie a tabela <code>armazens</code> com <code>id</code> (INT, chave primária), <code>nome</code> (VARCHAR(60), obrigatório) e <code>cidade</code> (VARCHAR(60)). Inclua <b>(1, 'CD Jundiaí', 'Jundiaí')</b> e <b>(2, 'CD Curitiba', 'Curitiba')</b>.", sol:"CREATE TABLE armazens (\n    id INT PRIMARY KEY,\n    nome VARCHAR(60) NOT NULL,\n    cidade VARCHAR(60)\n);\nINSERT INTO armazens VALUES (1, 'CD Jundiaí', 'Jundiaí'), (2, 'CD Curitiba', 'Curitiba');", check:'SELECT * FROM armazens;', req:['CREATE TABLE','INSERT'], hint:'Primeiro o CREATE TABLE, depois o INSERT, separados por ;', ex:'Um INSERT pode incluir várias linhas separadas por vírgula.'}},
+ {t:'ex', ex:{id:'l12b', lvl:2, t:'Nova coluna', p:"Adicione à tabela <code>produtos</code> a coluna <code>unidade</code> (VARCHAR(10)) com valor padrão <b>'un'</b>.", sol:"ALTER TABLE produtos ADD COLUMN unidade VARCHAR(10) DEFAULT 'un';", check:'SELECT produto, unidade FROM produtos;', req:['ALTER TABLE'], hint:"ALTER TABLE tabela ADD COLUMN nome tipo DEFAULT 'valor';", ex:'As linhas que já existiam recebem o valor padrão.'}},
+ {t:'quiz', id:'l12q1', name:'Teste rápido', q:'Qual o melhor tipo para guardar o <b>valor unitário</b> de um pedido em reais?', opts:['INT','VARCHAR(20)','DECIMAL(10,2)','FLOAT'], a:2, ex:'DECIMAL é exato. FLOAT pode gerar diferenças de centavos em somas grandes.'},
+],
+13: [
+ {t:'teach', title:'Pensando como analista sênior', body:`${ul(['Quebre o problema em etapas com CTEs nomeadas','Valide cada etapa antes de juntar (conte linhas!)','Use funções de janela para rankings, acumulados e comparações','Entregue números prontos para decisão: %, classes, ações'])}<div class="callout"><b>Neste módulo</b> os desafios misturam tudo o que você aprendeu.</div>`},
+ {t:'teach', title:'Curva ABC com acumulado', body:`<p>A curva ABC ordena itens por valor e soma o percentual acumulado: os que somam até 80% são <b>A</b>, até 95% <b>B</b>, o resto <b>C</b>.</p>`, code:"WITH v AS (\n    SELECT id_produto, SUM(quantidade_entregue * valor_unitario) AS valor\n    FROM pedidos_compra WHERE status = 'Entregue' GROUP BY id_produto\n), a AS (\n    SELECT id_produto, valor,\n           100.0 * SUM(valor) OVER (ORDER BY valor DESC) / SUM(valor) OVER () AS pct_acum\n    FROM v\n)\nSELECT p.produto, ROUND(a.valor, 2) AS valor, ROUND(a.pct_acum, 1) AS pct_acum\nFROM a JOIN produtos p ON p.id = a.id_produto\nORDER BY a.valor DESC;"},
+ {t:'ex', ex:{id:'l13a', lvl:3, t:'Ranking de fornecedores por OTIF', p:"Para pedidos 'Entregue', calcule o OTIF % por fornecedor (<code>nome</code>, <code>otif_pct</code> com 1 casa) e a <code>posicao</code> com <code>DENSE_RANK()</code> do melhor para o pior.", sol:"WITH o AS (\n    SELECT f.nome,\n           ROUND(100.0 * SUM(CASE WHEN pc.data_entrega <= pc.data_prevista AND pc.quantidade_entregue >= pc.quantidade THEN 1 ELSE 0 END) / COUNT(*), 1) AS otif_pct\n    FROM pedidos_compra pc\n    JOIN fornecedores f ON f.id = pc.id_fornecedor\n    WHERE pc.status = 'Entregue'\n    GROUP BY f.nome\n)\nSELECT nome, otif_pct, DENSE_RANK() OVER (ORDER BY otif_pct DESC) AS posicao\nFROM o;", req:['WITH','DENSE_RANK'], hint:'Calcule o OTIF numa CTE e aplique o ranking na consulta de fora.', ex:'Separar o cálculo do ranking em duas etapas deixa a consulta legível.'}},
+ {t:'ex', ex:{id:'l13b', lvl:3, t:'Sugestão de compra', p:'Sugira quanto comprar para ter estoque de <b>2 meses</b> de consumo médio: <code>produto</code>, <code>estoque</code>, <code>consumo_medio</code> (1 casa) e <code>comprar</code> = maior valor entre 0 e (2 × consumo médio − estoque), arredondado para inteiro. Use <code>GREATEST</code>.', sol:'WITH c AS (\n    SELECT id_produto, AVG(quantidade) AS media FROM consumo GROUP BY id_produto\n)\nSELECT p.produto, p.estoque, ROUND(c.media, 1) AS consumo_medio,\n       ROUND(GREATEST(0, 2 * c.media - p.estoque)) AS comprar\nFROM produtos p\nJOIN c ON c.id_produto = p.id;', req:['GREATEST'], hint:'GREATEST(0, conta) nunca deixa o valor negativo.', ex:'Produtos com estoque sobrando aparecem com 0: não precisam de compra.'}},
+ {t:'quiz', id:'l13q1', name:'Teste rápido', q:"A consulta mais usada do painel filtra <code>WHERE status = 'Em aberto'</code> numa tabela com milhões de pedidos. O que mais ajuda?", opts:['Usar SELECT *','Criar um índice em status','Remover o WHERE','Usar DISTINCT'], a:1, ex:'Um índice na coluna filtrada evita ler a tabela inteira.'},
+]});
+
+Object.assign(EXS, {
+8: [
+ {id:'m8e1', lvl:1, t:'Consumo registrado', p:'Mostre <code>id_produto</code>, <code>mes</code> e <code>quantidade</code> da tabela <code>consumo</code>.', sol:'SELECT id_produto, mes, quantidade\nFROM consumo;', req:[], hint:'Três colunas separadas por vírgula.', ex:'São 30 linhas: 10 produtos × 3 meses.'},
+ {id:'m8e2', lvl:1, t:'Onde estão os fornecedores', p:'Mostre <code>nome</code>, <code>cidade</code> e <code>uf</code> dos fornecedores.', sol:'SELECT nome, cidade, uf\nFROM fornecedores;', req:[], hint:'SELECT colunas FROM fornecedores;', ex:'A ordem das colunas no resultado segue a ordem do SELECT.'},
+ {id:'m8e3', lvl:1, t:'Nome mais claro', p:'Mostre <code>nome</code> com o apelido <code>fornecedor</code> e <code>prazo_medio_dias</code> com o apelido <code>prazo_dias</code>.', sol:'SELECT nome AS fornecedor, prazo_medio_dias AS prazo_dias\nFROM fornecedores;', req:['AS'], hint:'Use AS depois de cada coluna.', ex:'Apelidos são ótimos para relatórios.'},
+ {id:'m8e4', lvl:2, t:'Folga de estoque', p:'Mostre <code>produto</code>, <code>estoque</code>, <code>estoque_minimo</code> e a diferença entre eles como <code>folga</code>.', sol:'SELECT produto, estoque, estoque_minimo, estoque - estoque_minimo AS folga\nFROM produtos;', req:['AS'], hint:'estoque - estoque_minimo AS folga', ex:'Folga negativa significa estoque abaixo do mínimo.'},
+ {id:'m8e5', lvl:2, t:'Valor de cada pedido', p:'Mostre <code>id</code>, <code>quantidade</code>, <code>valor_unitario</code> e o valor total do pedido (<code>quantidade * valor_unitario</code>) como <code>valor_total</code>.', sol:'SELECT id, quantidade, valor_unitario, quantidade * valor_unitario AS valor_total\nFROM pedidos_compra;', req:[], hint:'Multiplique as duas colunas.', ex:'O banco calcula a conta para cada uma das 21 linhas.'},
+ {id:'m8e6', lvl:1, type:'fix', t:'Encontre o erro · vírgula', p:'Era para mostrar <code>produto</code> e <code>estoque</code>, mas veio só uma coluna. Corrija.', start:'SELECT produto estoque\nFROM produtos;', sol:'SELECT produto, estoque\nFROM produtos;', req:[], hint:'Falta um sinal entre as colunas.', ex:'Sem vírgula, estoque virou o apelido da coluna produto.'},
+ {id:'m8e7', lvl:1, type:'fix', t:'Encontre o erro · vírgula sobrando', p:'A consulta dá erro de sintaxe. Corrija para mostrar <code>produto</code> e <code>preco</code>.', start:'SELECT produto, preco,\nFROM produtos;', sol:'SELECT produto, preco\nFROM produtos;', req:[], hint:'Olhe o fim da lista de colunas.', ex:'Uma vírgula antes do FROM faz o banco esperar mais uma coluna.'},
+ {id:'m8e8', lvl:1, type:'quiz', t:'O asterisco', q:'O que significa o <code>*</code> em <code>SELECT * FROM produtos</code>?', opts:['Multiplicação','Todas as colunas','Todas as tabelas','Apenas a primeira coluna'], a:1, ex:'O * no SELECT significa todas as colunas da tabela.'},
+ {id:'m8e9', lvl:2, t:'Comentário e preço em dobro', p:'Escreva um comentário (<code>--</code>) explicando a consulta e mostre <code>produto</code> e o preço com 100% de aumento como <code>preco_dobro</code>.', sol:'-- simula o preço em dobro\nSELECT produto, preco * 2 AS preco_dobro\nFROM produtos;', req:[], hint:'Comentários começam com -- e vão até o fim da linha.', ex:'Comentários não mudam o resultado; só ajudam quem lê.'},
+],
+9: [
+ {id:'m9e1', lvl:2, t:'Número dentro da categoria', p:'Mostre <code>categoria</code>, <code>produto</code>, <code>estoque</code> e <code>rn</code>: a numeração do maior para o menor estoque <b>dentro de cada categoria</b>.', sol:'SELECT categoria, produto, estoque,\n       ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY estoque DESC) AS rn\nFROM produtos;', req:['ROW_NUMBER','PARTITION BY'], hint:'PARTITION BY categoria ORDER BY estoque DESC', ex:'A numeração recomeça em 1 em cada categoria.'},
+ {id:'m9e2', lvl:2, t:'Próximo mês', p:'Para o <b>Papel</b> (id_produto = 1), mostre <code>mes</code>, <code>quantidade</code> e o consumo do mês seguinte como <code>proximo</code>.', sol:'SELECT mes, quantidade, LEAD(quantidade) OVER (ORDER BY mes) AS proximo\nFROM consumo\nWHERE id_produto = 1;', req:['LEAD'], hint:'LEAD é o contrário do LAG.', ex:'Novembro não tem mês seguinte nos dados, então vem NULL.'},
+ {id:'m9e3', lvl:3, t:'Média móvel de dois produtos', p:'Para <code>id_produto</code> 1 e 2, mostre <code>id_produto</code>, <code>mes</code>, <code>quantidade</code> e a média móvel de 2 meses <b>por produto</b> (<code>media_movel</code>, 1 casa).', sol:'SELECT id_produto, mes, quantidade,\n       ROUND(AVG(quantidade) OVER (PARTITION BY id_produto ORDER BY mes ROWS BETWEEN 1 PRECEDING AND CURRENT ROW), 1) AS media_movel\nFROM consumo\nWHERE id_produto IN (1, 2);', req:['PARTITION BY','ROWS BETWEEN'], hint:'Sem PARTITION BY, a média misturaria os dois produtos.', ex:'O PARTITION BY isola cada produto na sua própria janela.'},
+ {id:'m9e4', lvl:3, t:'Peso na categoria', p:'Mostre <code>categoria</code>, <code>produto</code> e o % do valor em estoque do produto dentro da sua categoria (<code>pct_categoria</code>, 1 casa).', sol:'SELECT categoria, produto,\n       ROUND(100.0 * estoque * preco / SUM(estoque * preco) OVER (PARTITION BY categoria), 1) AS pct_categoria\nFROM produtos;', req:['OVER','PARTITION BY'], hint:'Divida o valor da linha pela soma da janela da categoria.', ex:'Os percentuais de cada categoria somam 100%.'},
+ {id:'m9e5', lvl:3, t:'Top 2 por categoria', p:'Liste <code>categoria</code>, <code>produto</code> e <code>estoque</code> dos <b>2 produtos com mais estoque</b> de cada categoria.', sol:'WITH r AS (\n    SELECT categoria, produto, estoque,\n           ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY estoque DESC) AS rn\n    FROM produtos\n)\nSELECT categoria, produto, estoque FROM r WHERE rn <= 2;', req:['ROW_NUMBER'], hint:'Numere numa CTE e filtre rn <= 2.', ex:'O padrão "top N por grupo" é um dos mais pedidos em entrevistas.'},
+ {id:'m9e6', lvl:2, t:'Dividir em metades', p:'Mostre <code>produto</code>, <code>preco</code> e <code>grupo</code>: divida os produtos em <b>2 grupos</b> do mais caro para o mais barato com <code>NTILE</code>.', sol:'SELECT produto, preco, NTILE(2) OVER (ORDER BY preco DESC) AS grupo\nFROM produtos;', req:['NTILE'], hint:'NTILE(2) OVER (ORDER BY preco DESC)', ex:'Com 10 produtos, cada grupo fica com 5.'},
+ {id:'m9e7', lvl:3, t:'Compras acumuladas', p:"Excluindo cancelados, mostre o mês (<code>mes</code>, formato 2026-09), o valor pedido no mês (<code>valor</code>, 2 casas) e o <code>acumulado</code> até aquele mês (2 casas), em ordem cronológica.", sol:"SELECT DATE_FORMAT(data_pedido, '%Y-%m') AS mes,\n       ROUND(SUM(quantidade * valor_unitario), 2) AS valor,\n       ROUND(SUM(SUM(quantidade * valor_unitario)) OVER (ORDER BY DATE_FORMAT(data_pedido, '%Y-%m')), 2) AS acumulado\nFROM pedidos_compra\nWHERE status <> 'Cancelado'\nGROUP BY DATE_FORMAT(data_pedido, '%Y-%m')\nORDER BY mes;", ord:true, req:['OVER'], hint:'Você pode usar SUM(SUM(…)) OVER (…) depois de um GROUP BY.', ex:'A janela roda depois do agrupamento, sobre as linhas já somadas.'},
+ {id:'m9e8', lvl:2, t:'Variação desde setembro', p:"Mostre <code>id_produto</code> e quanto o consumo de <b>novembro</b> mudou em relação ao <b>primeiro mês</b> (<code>variacao</code>). Use <code>FIRST_VALUE</code>.", sol:"WITH v AS (\n    SELECT id_produto, mes,\n           quantidade - FIRST_VALUE(quantidade) OVER (PARTITION BY id_produto ORDER BY mes) AS variacao\n    FROM consumo\n)\nSELECT id_produto, variacao FROM v WHERE mes = '2026-11-01';", req:['FIRST_VALUE'], hint:'FIRST_VALUE(quantidade) OVER (PARTITION BY id_produto ORDER BY mes)', ex:'O Papelão subiu 100 unidades de setembro para novembro.'},
+ {id:'m9e9', lvl:1, type:'quiz', t:'ROW_NUMBER com empate', q:'Dois produtos empatados em 1º lugar. Que números o <code>ROW_NUMBER()</code> dá a eles?', opts:['1 e 1','1 e 2','2 e 2','1 e 3'], a:1, ex:'ROW_NUMBER nunca repete: o desempate é arbitrário se você não definir outro critério.'},
+],
+10: [
+ {id:'m10e1', lvl:2, t:'Nunca entregues', p:"Usando <code>NOT EXISTS</code>, liste o <code>produto</code> dos itens que <b>nunca</b> tiveram pedido com status 'Entregue'.", sol:"SELECT p.produto\nFROM produtos p\nWHERE NOT EXISTS (SELECT 1 FROM pedidos_compra pc\n                  WHERE pc.id_produto = p.id AND pc.status = 'Entregue');", req:['NOT EXISTS'], hint:'Ligue pc.id_produto com p.id dentro da subquery.', ex:'Plástico, Cola e Solvente: os sem fornecedor.'},
+ {id:'m10e2', lvl:3, t:'Acima da média do fornecedor', p:"Liste <code>id</code>, <code>id_fornecedor</code> e <code>valor_unitario</code> dos pedidos com valor unitário acima da média <b>do próprio fornecedor</b>.", sol:'SELECT pc.id, pc.id_fornecedor, pc.valor_unitario\nFROM pedidos_compra pc\nWHERE pc.valor_unitario > (SELECT AVG(x.valor_unitario) FROM pedidos_compra x WHERE x.id_fornecedor = pc.id_fornecedor);', req:['SELECT.*\\(\\s*SELECT'], reqLabel:['subquery'], hint:'Subquery correlacionada com x.id_fornecedor = pc.id_fornecedor.', ex:'A média muda para cada fornecedor; a subquery é recalculada por linha.'},
+ {id:'m10e3', lvl:2, t:'Pivot com nome', p:"Mostre <code>produto</code> e as colunas <code>setembro</code>, <code>outubro</code> e <code>novembro</code> com o consumo de cada mês.", sol:"SELECT p.produto,\n  SUM(CASE WHEN c.mes = '2026-09-01' THEN c.quantidade ELSE 0 END) AS setembro,\n  SUM(CASE WHEN c.mes = '2026-10-01' THEN c.quantidade ELSE 0 END) AS outubro,\n  SUM(CASE WHEN c.mes = '2026-11-01' THEN c.quantidade ELSE 0 END) AS novembro\nFROM consumo c\nJOIN produtos p ON p.id = c.id_produto\nGROUP BY p.produto;", req:['CASE','JOIN'], hint:'JOIN com produtos e um SUM(CASE…) por mês.', ex:'Formato pronto para colar numa apresentação.'},
+ {id:'m10e4', lvl:3, t:'Calendário da semana', p:"Gere com <code>WITH RECURSIVE</code> uma coluna <code>dia</code> com as datas de <b>2026-12-01 a 2026-12-07</b>.", sol:"WITH RECURSIVE d AS (\n    SELECT DATE('2026-12-01') AS dia\n    UNION ALL\n    SELECT DATE_ADD(dia, INTERVAL 1 DAY) FROM d WHERE dia < '2026-12-07'\n)\nSELECT dia FROM d;", ord:true, req:['RECURSIVE'], hint:'Uma linha inicial UNION ALL a linha anterior + 1 dia, até a condição parar.', ex:'Calendários gerados assim servem para mostrar dias sem movimento num relatório.'},
+ {id:'m10e5', lvl:2, t:'Em comum (INTERSECT)', p:'Liste o <code>id_produto</code> que aparece em <code>pedidos_compra</code> <b>e</b> tem algum mês de consumo acima de 300. Use <code>INTERSECT</code>.', sol:'SELECT id_produto FROM pedidos_compra\nINTERSECT\nSELECT id_produto FROM consumo WHERE quantidade > 300;', req:['INTERSECT'], hint:'Duas consultas de uma coluna ligadas por INTERSECT.', ex:'INTERSECT já remove duplicados.'},
+ {id:'m10e6', lvl:2, t:'Sem pedido (EXCEPT)', p:'Liste o <code>id</code> dos fornecedores que não aparecem em <code>pedidos_compra</code>. Use <code>EXCEPT</code>.', sol:'SELECT id FROM fornecedores\nEXCEPT\nSELECT id_fornecedor FROM pedidos_compra;', req:['EXCEPT'], hint:'Tudo da primeira consulta menos o que está na segunda.', ex:'Mesmo resultado do LEFT JOIN + IS NULL, escrito de outro jeito.'},
+ {id:'m10e7', lvl:2, t:'Ordem personalizada', p:"Liste <code>produto</code> e <code>categoria</code> com os <b>Químicos primeiro</b> e, dentro de cada grupo, em ordem alfabética de produto.", sol:"SELECT produto, categoria\nFROM produtos\nORDER BY CASE WHEN categoria = 'Químicos' THEN 0 ELSE 1 END, produto;", ord:true, req:['CASE','ORDER BY'], hint:'CASE dentro do ORDER BY cria uma prioridade.', ex:'Útil para fixar no topo o que a gestão quer ver primeiro.'},
+ {id:'m10e8', lvl:3, t:'Fornecedor com todas as entregas no prazo', p:"Liste o <code>nome</code> dos fornecedores que têm pedidos entregues e <b>nenhum</b> pedido entregue com atraso.", sol:"SELECT f.nome\nFROM fornecedores f\nWHERE EXISTS (SELECT 1 FROM pedidos_compra pc WHERE pc.id_fornecedor = f.id AND pc.status = 'Entregue')\n  AND NOT EXISTS (SELECT 1 FROM pedidos_compra pc WHERE pc.id_fornecedor = f.id AND pc.status = 'Entregue' AND pc.data_entrega > pc.data_prevista);", req:['NOT EXISTS'], hint:'Combine um EXISTS e um NOT EXISTS.', ex:'Só o Fornecedor D nunca atrasou.'},
+ {id:'m10e9', lvl:1, type:'quiz', t:'EXISTS', q:'Para que serve <code>SELECT 1</code> dentro de um <code>EXISTS</code>?', opts:['Retorna o número 1 no resultado','Nada especial: o EXISTS só verifica se existe linha','Limita a 1 linha','Conta as linhas'], a:1, ex:'O EXISTS ignora as colunas da subquery; só importa se há alguma linha.'},
+],
+11: [
+ {id:'m11e1', lvl:1, t:'Novo produto', p:"Inclua o produto <b>id 11</b>, <b>'Etiqueta'</b>, categoria <b>'Embalagem'</b>, estoque <b>0</b>, preço <b>0.5</b>, sem fornecedor (NULL nas duas colunas) e estoque mínimo <b>100</b>.", sol:"INSERT INTO produtos (id, produto, categoria, estoque, preco, fornecedor, id_fornecedor, estoque_minimo)\nVALUES (11, 'Etiqueta', 'Embalagem', 0, 0.5, NULL, NULL, 100);", check:'SELECT * FROM produtos;', req:['INSERT'], hint:'NULL vai sem aspas.', ex:"Escrever 'NULL' entre aspas gravaria o texto NULL, e não a ausência de valor."},
+ {id:'m11e2', lvl:2, t:'Dois fornecedores de uma vez', p:"Inclua numa única instrução: <b>(6, 'Fornecedor F', 'Joinville', 'SC', 8)</b> e <b>(7, 'Fornecedor G', 'Campinas', 'SP', 6)</b>.", sol:"INSERT INTO fornecedores (id, nome, cidade, uf, prazo_medio_dias)\nVALUES (6, 'Fornecedor F', 'Joinville', 'SC', 8),\n       (7, 'Fornecedor G', 'Campinas', 'SP', 6);", check:'SELECT * FROM fornecedores;', req:['INSERT'], hint:'VALUES (…), (…);', ex:'Um INSERT com várias linhas é mais rápido que vários INSERTs.'},
+ {id:'m11e3', lvl:2, t:'Reajuste de químicos', p:"Aplique <b>5% de aumento</b> no preço de todos os produtos da categoria Químicos.", sol:"UPDATE produtos\nSET preco = preco * 1.05\nWHERE categoria = 'Químicos';", check:'SELECT produto, ROUND(preco, 2) AS preco FROM produtos;', req:['UPDATE','WHERE'], hint:'SET preco = preco * 1.05', ex:'O SET pode usar o valor atual da própria coluna.'},
+ {id:'m11e4', lvl:2, t:'Pedido recebido', p:"O pedido <b>17</b> chegou hoje completo: marque status <b>'Entregue'</b>, <code>data_entrega</code> <b>'2026-12-01'</b> e <code>quantidade_entregue</code> <b>200</b>.", sol:"UPDATE pedidos_compra\nSET status = 'Entregue', data_entrega = '2026-12-01', quantidade_entregue = 200\nWHERE id = 17;", check:'SELECT id, status, data_entrega, quantidade_entregue FROM pedidos_compra;', req:['UPDATE','WHERE'], hint:'Separe as colunas do SET com vírgula.', ex:'Um único UPDATE pode mudar várias colunas.'},
+ {id:'m11e5', lvl:1, t:'Limpar cancelados', p:"Apague os pedidos com status <b>'Cancelado'</b>.", sol:"DELETE FROM pedidos_compra\nWHERE status = 'Cancelado';", check:'SELECT id, status FROM pedidos_compra;', req:['DELETE','WHERE'], hint:'DELETE FROM tabela WHERE condição;', ex:'Antes de apagar, rode um SELECT com o mesmo WHERE para conferir.'},
+ {id:'m11e6', lvl:2, type:'fix', t:'Encontre o erro · UPDATE perigoso', p:'A intenção era zerar o estoque <b>só do Papelão</b>. Do jeito que está, todos os produtos seriam zerados. Corrija.', start:'UPDATE produtos\nSET estoque = 0;', sol:"UPDATE produtos\nSET estoque = 0\nWHERE produto = 'Papelão';", check:'SELECT id, produto, estoque FROM produtos;', req:['WHERE'], hint:'Falta dizer QUAL linha mudar.', ex:'UPDATE sem WHERE é um dos erros mais caros em produção.'},
+ {id:'m11e7', lvl:3, t:'Mínimo baseado no consumo', p:'Atualize o <code>estoque_minimo</code> de cada produto para o <b>consumo médio mensal</b> dele, arredondado para inteiro. Use uma subquery.', sol:'UPDATE produtos\nSET estoque_minimo = (SELECT ROUND(AVG(c.quantidade)) FROM consumo c WHERE c.id_produto = produtos.id);', check:'SELECT id, produto, estoque_minimo FROM produtos;', req:['UPDATE'], hint:'A subquery usa produtos.id da linha que está sendo atualizada.', ex:'Aqui não há WHERE de propósito: queremos mudar todas as linhas.'},
+ {id:'m11e8', lvl:2, t:'Transação de transferência', p:'Dentro de uma transação, tire <b>100</b> unidades do estoque do <b>Papel</b> (id 1) e some <b>100</b> no <b>Plástico</b> (id 3). Termine com <code>COMMIT</code>.', sol:'START TRANSACTION;\nUPDATE produtos SET estoque = estoque - 100 WHERE id = 1;\nUPDATE produtos SET estoque = estoque + 100 WHERE id = 3;\nCOMMIT;', check:'SELECT id, produto, estoque FROM produtos;', req:['START TRANSACTION|BEGIN','COMMIT'], hint:'START TRANSACTION; dois UPDATEs; COMMIT;', ex:'Se algo falhasse no meio, um ROLLBACK desfaria tudo.'},
+ {id:'m11e9', lvl:1, type:'quiz', t:'Antes do UPDATE', q:'Qual o hábito mais seguro antes de rodar um <code>UPDATE</code> em uma tabela importante?', opts:['Rodar direto e conferir depois','Rodar um SELECT com o mesmo WHERE','Apagar a tabela e recriar','Usar DISTINCT'], a:1, ex:'O SELECT mostra exatamente quais linhas serão afetadas.'},
+],
+12: [
+ {id:'m12e1', lvl:2, t:'Tabela de motoristas', p:"Crie a tabela <code>motoristas</code> com <code>id</code> (INT, chave primária), <code>nome</code> (VARCHAR(60), obrigatório) e <code>cnh_categoria</code> (VARCHAR(2)). Inclua <b>(1, 'Ana', 'E')</b> e <b>(2, 'Bruno', 'D')</b>.", sol:"CREATE TABLE motoristas (\n    id INT PRIMARY KEY,\n    nome VARCHAR(60) NOT NULL,\n    cnh_categoria VARCHAR(2)\n);\nINSERT INTO motoristas VALUES (1, 'Ana', 'E'), (2, 'Bruno', 'D');", check:'SELECT * FROM motoristas;', req:['CREATE TABLE'], hint:'CREATE TABLE … ( … ); e depois INSERT.', ex:'Cada coluna é separada por vírgula dentro dos parênteses.'},
+ {id:'m12e2', lvl:3, t:'Estoque por armazém', p:"Crie <code>estoque_armazem</code> com <code>id_armazem</code> (INT), <code>id_produto</code> (INT, chave estrangeira para <code>produtos(id)</code>) e <code>quantidade</code> (INT), com chave primária composta (<code>id_armazem</code>, <code>id_produto</code>). Inclua <b>(1, 1, 300)</b> e <b>(1, 6, 600)</b>.", sol:"CREATE TABLE estoque_armazem (\n    id_armazem INT,\n    id_produto INT,\n    quantidade INT,\n    PRIMARY KEY (id_armazem, id_produto),\n    FOREIGN KEY (id_produto) REFERENCES produtos(id)\n);\nINSERT INTO estoque_armazem VALUES (1, 1, 300), (1, 6, 600);", check:'SELECT * FROM estoque_armazem;', req:['PRIMARY KEY','FOREIGN KEY'], hint:'PRIMARY KEY (col1, col2) e FOREIGN KEY (col) REFERENCES tabela(col).', ex:'A chave composta impede o mesmo produto duas vezes no mesmo armazém.'},
+ {id:'m12e3', lvl:2, t:'Coluna com padrão', p:"Adicione à tabela <code>fornecedores</code> a coluna <code>ativo</code> (INT) com valor padrão <b>1</b>.", sol:'ALTER TABLE fornecedores ADD COLUMN ativo INT DEFAULT 1;', check:'SELECT nome, ativo FROM fornecedores;', req:['ALTER TABLE'], hint:'ALTER TABLE … ADD COLUMN … DEFAULT 1;', ex:'Uma coluna "ativo" permite desativar sem apagar.'},
+ {id:'m12e4', lvl:2, t:'View de pedidos em aberto', p:"Crie a view <code>vw_pedidos_abertos</code> com <code>id</code>, <code>id_produto</code> e <code>data_prevista</code> dos pedidos <b>'Em aberto'</b>.", sol:"CREATE VIEW vw_pedidos_abertos AS\nSELECT id, id_produto, data_prevista\nFROM pedidos_compra\nWHERE status = 'Em aberto';", check:'SELECT * FROM vw_pedidos_abertos;', req:['CREATE VIEW'], hint:'CREATE VIEW nome AS SELECT …;', ex:'A conferência consulta a view que você criou.'},
+ {id:'m12e5', lvl:1, type:'fix', t:'Encontre o erro · vírgulas no CREATE', p:'O CREATE TABLE abaixo não executa. Corrija.', start:"CREATE TABLE rotas (\n    id INT PRIMARY KEY\n    origem VARCHAR(40)\n    destino VARCHAR(40)\n);\nINSERT INTO rotas VALUES (1, 'Jundiaí', 'Curitiba');", sol:"CREATE TABLE rotas (\n    id INT PRIMARY KEY,\n    origem VARCHAR(40),\n    destino VARCHAR(40)\n);\nINSERT INTO rotas VALUES (1, 'Jundiaí', 'Curitiba');", check:'SELECT * FROM rotas;', req:[], hint:'Cada definição de coluna termina com vírgula, menos a última.', ex:'O erro de vírgula no CREATE é tão comum quanto no SELECT.'},
+ {id:'m12e6', lvl:2, t:'Índice para o painel', p:"Crie um índice chamado <code>idx_pedidos_status</code> na coluna <code>status</code> de <code>pedidos_compra</code>.", sol:'CREATE INDEX idx_pedidos_status ON pedidos_compra (status);', check:"SELECT COUNT(*) AS indices_criados FROM sqlite_master WHERE type = 'index' AND name = 'idx_pedidos_status';", req:['CREATE INDEX'], hint:'CREATE INDEX nome ON tabela (coluna);', ex:'A conferência verifica se o índice existe (1 = criado).'},
+ {id:'m12e7', lvl:1, type:'quiz', t:'Chave primária', q:'O que uma <code>PRIMARY KEY</code> garante?', opts:['Que a coluna é um texto','Valores únicos e não nulos','Que a tabela é ordenada','Ligação com outra tabela'], a:1, ex:'Ligação com outra tabela é papel da FOREIGN KEY.'},
+ {id:'m12e8', lvl:1, type:'quiz', t:'Quando criar índice', q:'Em qual coluna um índice costuma ajudar mais?', opts:['Numa coluna que ninguém consulta','Numa coluna muito usada em WHERE e JOIN','Em todas as colunas','Em colunas de texto longo'], a:1, ex:'Índices aceleram buscas, mas cada um custa espaço e escrita.'},
+],
+13: [
+ {id:'m13e1', lvl:3, t:'Curva ABC acumulada', p:"Com o valor recebido de pedidos 'Entregue' por produto, mostre <code>produto</code>, <code>pct_acum</code> (percentual acumulado, 1 casa, do maior para o menor valor) e <code>classe</code>: <b>'A'</b> até 50%, <b>'B'</b> até 80%, senão <b>'C'</b>. Ordene do maior para o menor valor.", sol:"WITH v AS (\n    SELECT id_produto, SUM(quantidade_entregue * valor_unitario) AS valor\n    FROM pedidos_compra WHERE status = 'Entregue' GROUP BY id_produto\n), a AS (\n    SELECT id_produto, valor,\n           100.0 * SUM(valor) OVER (ORDER BY valor DESC) / SUM(valor) OVER () AS pct\n    FROM v\n)\nSELECT p.produto, ROUND(a.pct, 1) AS pct_acum,\n       CASE WHEN a.pct <= 50 THEN 'A' WHEN a.pct <= 80 THEN 'B' ELSE 'C' END AS classe\nFROM a JOIN produtos p ON p.id = a.id_produto\nORDER BY a.valor DESC;", ord:true, req:['OVER','CASE'], hint:'SUM(valor) OVER (ORDER BY valor DESC) dividido por SUM(valor) OVER ().', ex:'Poucos itens concentram a maior parte do valor: é aí que se negocia.'},
+ {id:'m13e2', lvl:3, t:'Taxa de atraso por fornecedor', p:"Para pedidos 'Entregue', mostre <code>nome</code>, <code>entregas</code>, <code>atrasadas</code> e <code>pct_atraso</code> (1 casa), do maior para o menor % de atraso; empate por nome.", sol:"SELECT f.nome, COUNT(*) AS entregas,\n       SUM(CASE WHEN pc.data_entrega > pc.data_prevista THEN 1 ELSE 0 END) AS atrasadas,\n       ROUND(100.0 * SUM(CASE WHEN pc.data_entrega > pc.data_prevista THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_atraso\nFROM pedidos_compra pc\nJOIN fornecedores f ON f.id = pc.id_fornecedor\nWHERE pc.status = 'Entregue'\nGROUP BY f.nome\nORDER BY pct_atraso DESC, f.nome;", ord:true, req:['CASE','GROUP BY'], hint:'Conte atrasos com SUM(CASE…) e divida por COUNT(*).', ex:'Os Fornecedores B e C atrasam metade das entregas.'},
+ {id:'m13e3', lvl:3, t:'Variação % do consumo', p:"Mostre <code>produto</code>, <code>setembro</code>, <code>novembro</code> e a variação percentual de setembro para novembro (<code>var_pct</code>, 1 casa), da maior para a menor variação; empate por produto.", sol:"WITH pv AS (\n    SELECT id_produto,\n           SUM(CASE WHEN mes = '2026-09-01' THEN quantidade ELSE 0 END) AS setembro,\n           SUM(CASE WHEN mes = '2026-11-01' THEN quantidade ELSE 0 END) AS novembro\n    FROM consumo GROUP BY id_produto\n)\nSELECT p.produto, pv.setembro, pv.novembro,\n       ROUND(100.0 * (pv.novembro - pv.setembro) / pv.setembro, 1) AS var_pct\nFROM pv JOIN produtos p ON p.id = pv.id_produto\nORDER BY var_pct DESC, p.produto;", ord:true, req:['WITH','CASE'], hint:'Faça o pivot numa CTE e calcule a variação na consulta de fora.', ex:'O Solvente caiu 33%: talvez o estoque mínimo dele esteja alto demais.'},
+ {id:'m13e4', lvl:3, t:'Painel executivo', p:"Em <b>uma única linha</b>, mostre: <code>valor_recebido</code> (soma de quantidade_entregue × valor_unitario dos 'Entregue', 2 casas), <code>otif_pct</code> (1 casa), <code>lead_time</code> médio (1 casa) e <code>pct_ruptura</code> (% de produtos abaixo do mínimo, 1 casa).", sol:"SELECT\n  (SELECT ROUND(SUM(quantidade_entregue * valor_unitario), 2) FROM pedidos_compra WHERE status = 'Entregue') AS valor_recebido,\n  (SELECT ROUND(100.0 * SUM(CASE WHEN data_entrega <= data_prevista AND quantidade_entregue >= quantidade THEN 1 ELSE 0 END) / COUNT(*), 1) FROM pedidos_compra WHERE status = 'Entregue') AS otif_pct,\n  (SELECT ROUND(AVG(DATEDIFF(data_entrega, data_pedido)), 1) FROM pedidos_compra WHERE status = 'Entregue') AS lead_time,\n  (SELECT ROUND(100.0 * SUM(CASE WHEN estoque < estoque_minimo THEN 1 ELSE 0 END) / COUNT(*), 1) FROM produtos) AS pct_ruptura;", req:[], hint:'Cada indicador pode ser uma subquery no SELECT.', ex:'Quatro números que resumem a operação para a diretoria.'},
+ {id:'m13e5', lvl:3, t:'Sugestão de compra com fornecedor', p:"Para produtos que precisam de compra para cobrir <b>2 meses</b> de consumo médio, mostre <code>produto</code>, <code>comprar</code> (2 × consumo médio − estoque, arredondado), <code>fornecedor</code> (nome ou 'Sem fornecedor') e <code>valor_estimado</code> (comprar × preço, 2 casas), do maior para o menor valor estimado; empate por produto.", sol:"WITH c AS (\n    SELECT id_produto, AVG(quantidade) AS media FROM consumo GROUP BY id_produto\n), s AS (\n    SELECT p.id, p.produto, p.preco, p.id_fornecedor, ROUND(2 * c.media - p.estoque) AS comprar\n    FROM produtos p JOIN c ON c.id_produto = p.id\n)\nSELECT s.produto, s.comprar, COALESCE(f.nome, 'Sem fornecedor') AS fornecedor,\n       ROUND(s.comprar * s.preco, 2) AS valor_estimado\nFROM s LEFT JOIN fornecedores f ON f.id = s.id_fornecedor\nWHERE s.comprar > 0\nORDER BY valor_estimado DESC, s.produto;", ord:true, req:['WITH','LEFT JOIN'], hint:'Calcule a sugestão numa CTE, depois filtre comprar > 0 e junte com fornecedores.', ex:'É uma lista de compras de verdade, com custo estimado.'},
+ {id:'m13e6', lvl:3, t:'Maior pedido de cada fornecedor', p:"Mostre <code>nome</code> do fornecedor, <code>id</code> do pedido e <code>valor</code> (quantidade × valor_unitario, 2 casas) do <b>maior pedido</b> de cada fornecedor (exceto cancelados).", sol:"WITH r AS (\n    SELECT pc.id, pc.id_fornecedor, pc.quantidade * pc.valor_unitario AS valor,\n           ROW_NUMBER() OVER (PARTITION BY pc.id_fornecedor ORDER BY pc.quantidade * pc.valor_unitario DESC) AS rn\n    FROM pedidos_compra pc\n    WHERE pc.status <> 'Cancelado'\n)\nSELECT f.nome, r.id, ROUND(r.valor, 2) AS valor\nFROM r JOIN fornecedores f ON f.id = r.id_fornecedor\nWHERE r.rn = 1;", req:['ROW_NUMBER','PARTITION BY'], hint:'ROW_NUMBER por fornecedor numa CTE, depois rn = 1.', ex:'Mesmo padrão do "top N por grupo", agora com JOIN.'},
+ {id:'m13e7', lvl:2, type:'quiz', t:'Leitura de resultado', q:'O painel mostra OTIF de 56% e lead time médio de 10 dias com prazo prometido médio de 9,8 dias. Qual a leitura mais correta?', opts:['Os fornecedores entregam muito antes do prazo','Quase metade das entregas falha em prazo ou quantidade','O estoque está alto','O OTIF não depende do prazo'], a:1, ex:'OTIF de 56% significa que 44% das entregas atrasaram ou vieram incompletas.'},
+]});
+
+/* ---------------- MÓDULOS E TRILHAS ---------------- */
+const MODS={}; DAYS.forEach(d=>MODS[d.n]=d);
+Object.assign(MODS,{
+ 8:{n:8,title:'Primeiros passos',short:'Primeiros passos',topics:'Tabelas · SELECT · colunas · AS · contas',kw:['SELECT ','*','FROM ','AS ',', ',';','-- ','+','-','*','/']},
+ 9:{n:9,title:'Funções de janela avançadas',short:'Janelas',topics:'ROW_NUMBER · RANK · DENSE_RANK · LAG/LEAD · média móvel · NTILE',kw:['OVER (|)','PARTITION BY ','ORDER BY ','ROW_NUMBER()','RANK()','DENSE_RANK()','LAG(|)','LEAD(|)','NTILE(|)','FIRST_VALUE(|)','ROWS BETWEEN 1 PRECEDING AND CURRENT ROW','WITH ',' AS (|)','SELECT ','FROM ','WHERE ','ROUND(|, 1)','(|)',', ']},
+ 10:{n:10,title:'Técnicas avançadas',short:'Técnicas',topics:'EXISTS · subquery correlacionada · pivot · CTE recursiva · INTERSECT/EXCEPT',kw:['EXISTS (|)','NOT EXISTS (|)','SELECT 1 ','WITH RECURSIVE ','UNION ALL ','INTERSECT ','EXCEPT ','CASE WHEN ','THEN ','ELSE ','END','SUM(|)','SELECT ','FROM ','WHERE ','GROUP BY ','ORDER BY ',"'|'",'(|)',', ']},
+ 11:{n:11,title:'Modificar dados',short:'INSERT/UPDATE',topics:'INSERT · UPDATE · DELETE · transações',kw:['INSERT INTO ','VALUES (|)','UPDATE ','SET ','WHERE ','DELETE FROM ','START TRANSACTION;','COMMIT;','ROLLBACK;','NULL','=',"'|'",'(|)',', ',';']},
+ 12:{n:12,title:'Criar estruturas',short:'CREATE',topics:'CREATE TABLE · tipos · chaves · ALTER · índices · views',kw:['CREATE TABLE ','INT','VARCHAR(|)','DECIMAL(10,2)','DATE','PRIMARY KEY','NOT NULL','DEFAULT ','FOREIGN KEY (|)','REFERENCES ','ALTER TABLE ','ADD COLUMN ','CREATE INDEX ','ON ','CREATE VIEW ','INSERT INTO ','VALUES (|)',"'|'",'(|)',', ',';']},
+ 13:{n:13,title:'Projeto avançado',short:'Projeto avançado',topics:'Curva ABC · ranking de fornecedores · sugestão de compra · painel executivo',kw:['WITH ',' AS (|)','SELECT ','FROM ','JOIN ','LEFT JOIN ','ON ','WHERE ','GROUP BY ','ORDER BY ','OVER (|)','PARTITION BY ','DENSE_RANK()','ROW_NUMBER()','CASE WHEN ','THEN ','ELSE ','END','SUM(|)','AVG(|)','COUNT(*)','GREATEST(|)','COALESCE(|)','ROUND(|, 1)','100.0 * ','(|)',', ']},
+});
+const TRACKS={
+ intensivo:{id:'intensivo',name:'Intensivo de SQL',headline:'Intensivo de SQL',unit:'Etapa',tag:'7 etapas',hours:'≈ 21 h',badge:'Para a vaga',mods:[1,2,3,4,5,6,7],groups:null,
+   desc:'O essencial para usar SQL no trabalho, no seu ritmo: consultas, filtros, indicadores, JOINs, datas e um projeto de Supply Chain.',
+   lead:'Consultar, cruzar tabelas e calcular indicadores para o Power BI. Siga no seu ritmo: as etapas não têm prazo.',
+   goals:['Receber uma demanda do gestor e entender quais dados buscar','Identificar as tabelas e cruzá-las com JOIN','Calcular indicadores com GROUP BY e datas','Conferir se o resultado faz sentido','Entregar a consulta pronta para o Power BI']},
+ completa:{id:'completa',name:'Do básico ao avançado',headline:'Do básico ao avançado',unit:'Módulo',tag:'13 módulos',hours:'≈ 40 h',badge:null,mods:[8,1,2,3,4,5,6,7,9,10,11,12,13],groups:[['Básico',[8,1,2]],['Intermediário',[3,4,5,6,7]],['Avançado',[9,10,11,12,13]]],
+   desc:'Tudo do intensivo e mais: primeiros passos, funções de janela avançadas, EXISTS, CTE recursiva, INSERT/UPDATE/DELETE, criação de tabelas, índices e um projeto avançado.',
+   lead:'Do primeiro SELECT até técnicas avançadas, modificação de dados e criação de tabelas. Avance no seu ritmo.',
+   goals:['Escrever consultas do zero com segurança','Dominar JOINs, agregações e funções de janela','Resolver problemas com subqueries correlacionadas, EXISTS e CTEs','Inserir, alterar e apagar dados com segurança','Criar tabelas, chaves, índices e views']},
+};
+function track(){ return TRACKS[S.track]||TRACKS.intensivo; }
+function modPos(id,T){ const i=(T||track()).mods.indexOf(+id); return i>=0?i+1:null; }
+function modLabel(id){ const p=modPos(id); return p? track().unit+' '+p : MODS[id].title; }
+function modProgress(id){ const ids=lessonTasks(id).map(([st])=>stepId(st)).concat(EXS[id].map(e=>e.id)); const d=ids.filter(x=>S.ex[x]&&S.ex[x].done).length; return {done:d,total:ids.length,pct:Math.round(d/ids.length*100)}; }
+function trackProgress(T){ T=T||track(); let d=0,t=0; T.mods.forEach(m=>{ const p=modProgress(m); d+=p.done; t+=p.total; }); return {done:d,total:t,pct:Math.round(d/t*100)}; }
 
 /* Histórico importado do ChatGPT */
 const SEED_HISTORY = [
@@ -840,6 +1053,8 @@ function registerFns(db){
   f('TIMESTAMPDIFF',(u,a,b)=>{const x=dParse(a),y=dParse(b); if(x==null||y==null) return null; const U=String(u).toUpperCase(); if(U==='DAY') return Math.round((y-x)/864e5); const A=new Date(x),B=new Date(y); const months=(B.getUTCFullYear()-A.getUTCFullYear())*12+(B.getUTCMonth()-A.getUTCMonth())-(B.getUTCDate()<A.getUTCDate()?1:0); return U==='MONTH'?months:U==='YEAR'?Math.trunc(months/12):null;});
   f('CHAR_LENGTH',s=>s==null?null:[...String(s)].length); f('CHARACTER_LENGTH',s=>s==null?null:[...String(s)].length);
   f('LEFTSTR',(s,n)=>s==null?null:[...String(s)].slice(0,n).join('')); f('RIGHTSTR',(s,n)=>s==null?null:[...String(s)].slice(-n).join(''));
+  f('GREATEST',(a,b)=>a==null||b==null?null:Math.max(a,b)); f('GREATEST',(a,b,c)=>a==null||b==null||c==null?null:Math.max(a,b,c));
+  f('LEAST',(a,b)=>a==null||b==null?null:Math.min(a,b)); f('LEAST',(a,b,c)=>a==null||b==null||c==null?null:Math.min(a,b,c));
   f('TRUNCNUM',(x,d)=>x==null?null:Math.trunc(x*10**d)/10**d);
   if(!HAS_CONCAT){ const c=(...a)=>a.some(v=>v==null)?null:a.join(''); f('CONCAT',(a,b)=>c(a,b)); f('CONCAT',(a,b,c2)=>c(a,b,c2)); f('CONCAT',(a,b,c2,d)=>c(a,b,c2,d)); f('CONCAT',(a,b,c2,d,e)=>c(a,b,c2,d,e)); f('CONCAT',(a,b,c2,d,e,g)=>c(a,b,c2,d,e,g)); }
 }
@@ -861,6 +1076,10 @@ function mysqlToSqlite(sql){
   let s = sql.replace(/\bDATE_(ADD|SUB)\s*\(\s*([^,]+?)\s*,\s*INTERVAL\s+(-?\d+)\s+(DAY|MONTH|YEAR|WEEK)S?\s*\)/gi,(m,op,x,n,u)=>{ let k=+n; u=u.toLowerCase(); if(u==='week'){k*=7;u='day';} if(op.toUpperCase()==='SUB') k=-k; return `DATE(${x}, '${k>=0?'+':''}${k} ${u}')`; });
   const {segs} = scan(s);
   return segs.map(g=> g.t!=='code'? g.s : g.s
+    .replace(/\bINT(EGER)?\s+(NOT\s+NULL\s+)?AUTO_INCREMENT\s+PRIMARY\s+KEY/gi,'INTEGER PRIMARY KEY')
+    .replace(/\bAUTO_INCREMENT\b/gi,'')
+    .replace(/\bSTART\s+TRANSACTION\b/gi,'BEGIN')
+    .replace(/\)\s*ENGINE\s*=\s*\w+(\s+DEFAULT\s+CHARSET\s*=\s*\w+)?/gi,')')
     .replace(/\//g,'*1.0/')
     .replace(/\bIF\s*\(/gi,'IIF(')
     .replace(/\bLEFT\s*\(/gi,'LEFTSTR(').replace(/\bRIGHT\s*\(/gi,'RIGHTSTR(')
@@ -868,22 +1087,21 @@ function mysqlToSqlite(sql){
     .replace(/\bTIMESTAMPDIFF\s*\(\s*(DAY|MONTH|YEAR)\s*,/gi,"TIMESTAMPDIFF('$1',")
   ).join('');
 }
-function runSQL(sql){
+function runSQL(sql, check){
   if(!SQL) return {ok:false,error:'Motor SQL ainda carregando.'};
   if(!sql || !sql.replace(/--[^\n]*/g,'').trim()) return {ok:false,error:'EMPTY'};
   const db = new SQL.Database(BASE); registerFns(db);
   const t0 = performance.now();
   try{
     const pre = mysqlToSqlite(sql); let last=null;
-    if(db.iterateStatements){
-      for(const st of db.iterateStatements(pre)){ const cols=st.getColumnNames(); const rows=[]; while(st.step()) rows.push(st.get()); if(cols.length) last={columns:cols,rows}; st.free(); }
-    } else { const r=db.exec(pre); if(r.length) last={columns:r[r.length-1].columns, rows:r[r.length-1].values}; }
+    const runAll=q=>{ if(db.iterateStatements){ for(const st of db.iterateStatements(q)){ const cols=st.getColumnNames(); const rows=[]; while(st.step()) rows.push(st.get()); if(cols.length) last={columns:cols,rows}; st.free(); } } else { const r=db.exec(q); if(r.length) last={columns:r[r.length-1].columns, rows:r[r.length-1].values}; } };
+    runAll(pre); if(check){ last=null; runAll(check); }
     return {ok:true, columns:last?last.columns:[], rows:last?last.rows:[], ms:performance.now()-t0, noResult:!last};
   }catch(e){ return {ok:false, error:String(e&&e.message||e)}; }
   finally{ db.close(); }
 }
 const EXP_CACHE = {};
-function expectedFor(ex){ return EXP_CACHE[ex.id] || (EXP_CACHE[ex.id] = runSQL(ex.sol)); }
+function expectedFor(ex){ return EXP_CACHE[ex.id] || (EXP_CACHE[ex.id] = runSQL(ex.sol, ex.check)); }
 
 /* ============================================================
    CORREÇÃO — compara resultados e diagnostica como um professor
@@ -1004,10 +1222,10 @@ function translateError(msg, sql, a){
   return it;
 }
 function grade(ex, sql){
-  const exp = expectedFor(ex); const user = runSQL(sql); const a = analyze(sql, ex);
+  const exp = expectedFor(ex); const user = runSQL(sql, ex.check); const a = analyze(sql, ex);
   let status, score, cmp=null, fixed=null; const items=[];
   if(user.ok){ cmp=compare(user,exp,ex.ord); status=cmp.match?'correct':'wrong'; } else status='error';
-  if(status!=='correct'){ const rp=repair(sql,a); if(rp){ const r2=runSQL(rp.sql); if(r2.ok && compare(r2,exp,ex.ord).match){ fixed=rp; a.missingReq=analyze(rp.sql,ex).missingReq; } } }
+  if(status!=='correct'){ const rp=repair(sql,a); if(rp){ const r2=runSQL(rp.sql, ex.check); if(r2.ok && compare(r2,exp,ex.ord).match){ fixed=rp; a.missingReq=analyze(rp.sql,ex).missingReq; } } }
   /* ---- diagnóstico ---- */
   if(a.unclosed>=0){ let j=a.unclosed+1; while(j<sql.length && !/[)\s,;]/.test(sql[j])) j++; const word=sql.slice(a.unclosed+1,j); const after=sql[j]||'';
     items.push({k:'err',tag:'aspas',title:'Faltou fechar as aspas',html:`Você abriu uma aspa simples antes de <b>${esc(word)}</b> e não fechou. No SQL, todo texto precisa estar entre aspas.<div class="cmp"><span class="tag-bad">Sua versão</span><code>'${esc(word)}${esc(after.trim())}</code><span class="tag-ok">Correta</span><code>'${esc(word)}'${esc(after.trim())}</code></div>`}); }
@@ -1030,14 +1248,16 @@ function grade(ex, sql){
     if(cmp.reason==='rows'){
       const ex1=cmp.extra.map(i=>rowLabel(user.rows[i])), mi=cmp.missing.map(i=>rowLabel(e.rows[i]));
       const lst=a=>a.slice(0,6).map(x=>'<b>'+esc(x)+'</b>').join(', ')+(a.length>6?` e mais ${a.length-6}`:'');
-      items.push({k:'err',tag:'resultado',title:`Resultado: ${user.rows.length} linha${user.rows.length!==1?'s':''}, esperado ${e.rows.length}`,html:(ex1.length?`Sobraram ${ex1.length}: ${lst(ex1)}. `:'')+(mi.length?`Faltaram ${mi.length}: ${lst(mi)}.`:'')+' Veja a comparação nas tabelas abaixo.'});
+      items.push({k:'err',tag:'resultado',title: user.rows.length===e.rows.length ? `${cmp.extra.length} linha${cmp.extra.length!==1?'s':''} com valores diferentes do esperado` : `Resultado: ${user.rows.length} linha${user.rows.length!==1?'s':''}, esperado ${e.rows.length}`,html:(ex1.length?`Sobraram ${ex1.length}: ${lst(ex1)}. `:'')+(mi.length?`Faltaram ${mi.length}: ${lst(mi)}.`:'')+' Veja a comparação nas tabelas abaixo.'});
       a.literals.forEach(l=>{ if(/[%_]/.test(l)||/^\d{4}-\d{2}/.test(l)||!l.trim()) return; const has=TEXT_VALUES.some(v=>v.toLowerCase()===l.toLowerCase()); if(has) return; const c=closest(l,TEXT_VALUES); if(c.v && (c.d<=3 || deacc(c.v)===deacc(l))) items.push({k:'err',tag:'valor',title:`O valor '${esc(l)}' não existe`,html:`Nenhum registro tem exatamente <code>'${esc(l)}'</code>. Você quis dizer <code>'${esc(c.v)}'</code>? Aqui o texto precisa ser idêntico, acentos inclusive. No MySQL real isso depende da collation, então escreva sempre o valor exato.`}); });
       const diffVals=[...cmp.extra.map(i=>user.rows[i]),...cmp.missing.map(i=>e.rows[i])].flat().filter(v=>typeof v==='number');
       const hit=a.numbers.find(n=>diffVals.includes(n));
-      if(hit!=null) items.push({k:'tip',tag:'limite',title:'Atenção ao limite',html:`Uma das linhas com diferença tem valor <b>${hit}</b>, exatamente o número da sua condição. Lembre: <code>&gt;</code> não inclui o próprio valor, <code>&gt;=</code> inclui, e <code>BETWEEN</code> inclui os dois limites.`});
+      if(hit!=null && !ex.check) items.push({k:'tip',tag:'limite',title:'Atenção ao limite',html:`Uma das linhas com diferença tem valor <b>${hit}</b>, exatamente o número da sua condição. Lembre: <code>&gt;</code> não inclui o próprio valor, <code>&gt;=</code> inclui, e <code>BETWEEN</code> inclui os dois limites.`});
     }
   }
-  if(user.ok && user.noResult) items.push({k:'err',tag:'resultado',title:'Nenhum resultado para conferir',html:'Sua consulta executou, mas não terminou com um <code>SELECT</code> que retorna dados.'});
+  if(status!=='correct' && ex.check && /\b(UPDATE|DELETE)\b/.test(a.U) && !/\bWHERE\b/.test(a.U) && !/\bWHERE\b/.test(ex.sol.toUpperCase())===false) items.push({k:'err',tag:'where',title:'UPDATE ou DELETE sem WHERE',html:'Sem <code>WHERE</code>, o comando altera <b>todas</b> as linhas da tabela. Diga exatamente quais linhas mudar, por exemplo <code>WHERE produto = \'Papelão\'</code>.'});
+  if(status!=='correct' && cmp && cmp.reason==='cols'){ const sp=((a.U.match(/\bSELECT\b(.*?)\bFROM\b/)||[])[1]||''); const mm=sp.match(/\b([A-Z_][A-Z0-9_.]*)\s+([A-Z_][A-Z0-9_]*)\s*$/)||sp.match(/\b([A-Z_][A-Z0-9_.]*)\s+([A-Z_][A-Z0-9_]*)\s*,/); if(mm && !/^(AS|DISTINCT|SELECT)$/.test(mm[1]) && ALL_COLS.includes(mm[2].toLowerCase())) items.unshift({k:'err',tag:'virgula',title:'Faltou uma vírgula',html:`Entre <code>${esc(mm[1].toLowerCase())}</code> e <code>${esc(mm[2].toLowerCase())}</code> falta uma vírgula. Sem ela, o banco entende que <code>${esc(mm[2].toLowerCase())}</code> é um apelido da coluna anterior.`}); }
+  if(user.ok && user.noResult && !ex.check) items.push({k:'err',tag:'resultado',title:'Nenhum resultado para conferir',html:'Sua consulta executou, mas não terminou com um <code>SELECT</code> que retorna dados.'});
   if(a.fullJoin) items.push({k:'tip',tag:'dialeto',title:'FULL JOIN não existe no MySQL',html:'Funciona aqui, mas no MySQL você precisa de <code>LEFT JOIN … UNION … RIGHT JOIN</code>.'});
   if(a.dblQuote) items.push({k:'tip',tag:'aspas',title:'Use aspas simples',html:'Para textos, o padrão SQL é aspas simples: <code>\'Químicos\'</code>. Aspas duplas podem ser interpretadas como nome de coluna.'});
   if((status==='correct'||fixed) && a.missingReq.length) items.push({k:'tip',tag:'requisito',title:'Faltou usar o que o exercício pediu',html:'O resultado bate, mas o exercício pedia: '+a.missingReq.map(r=>'<code>'+esc(r)+'</code>').join(', ')+'. Treinar o comando pedido é o objetivo aqui.'});
@@ -1060,7 +1280,8 @@ Object.entries(LESSONS).forEach(([d,l])=>l.forEach((s,i)=>{ const e=s.t==='ex'?s
 const lessonTasks = d => LESSONS[d].map((s,i)=>[s,i]).filter(([s])=>s.t!=='teach');
 const dayStr = (t=Date.now()) => { const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 function xpFor(score, attempts){ return Math.round(score) + (attempts<=1?5:0); }
-function seedState(){
+function seedState(){ return {v:1,xp:0,daysXp:{},lessons:{},ex:{},history:[],badges:{},combo:0,bestCombo:0,drafts:{},theme:'system'}; }
+function chatgptState(){ /* histórico importado da conversa com o ChatGPT (usado só na primeira versão local) */
   const yest = new Date(2026,10,30,18,0,0).getTime(), S={v:1,xp:0,daysXp:{},lessons:{},ex:{},history:[],badges:{},combo:0,bestCombo:0,drafts:{},theme:'system'};
   SEED_HISTORY.forEach((h,i)=>{ const e=ALL_EX[h.id]; const xp=xpFor(h.score,1); S.ex[h.id]={done:true,best:h.score,attempts:1,last:h.sql,xp}; S.xp+=xp;
     S.history.push({ts:yest-(SEED_HISTORY.length-i)*6e5, id:h.id, title:e.t, day:e.day, kind:e.kind, sql:h.sql, score:h.score, status:h.status, tags:h.tags, note:h.note, src:'chatgpt'}); });
@@ -1083,23 +1304,25 @@ function isLessonDone(d){ return !!(S.lessons[d]&&S.lessons[d].complete); }
 function addXp(n){ if(n<=0) return; S.xp+=n; const k=dayStr(); S.daysXp[k]=(S.daysXp[k]||0)+n; renderChips(true); }
 const BADGES=[
  {id:'first',name:'Primeira consulta',desc:'Acertou o primeiro desafio',ic:'spark'},
- ...DAYS.map(d=>({id:'d'+d.n,name:`Dia ${d.n}`,desc:d.short+' concluído',ic:'flag'})),
+ ...Object.values(MODS).map(d=>({id:'d'+d.n,mod:d.n,name:d.short,desc:'Aula concluída',ic:'flag'})),
  {id:'combo5',name:'Combo x5',desc:'5 acertos seguidos',ic:'bolt'},
  {id:'combo10',name:'Imparável',desc:'10 acertos seguidos',ic:'bolt'},
  {id:'streak3',name:'3 dias',desc:'Sequência de 3 dias',ic:'flame'},
  {id:'streak7',name:'Semana cheia',desc:'Sequência de 7 dias',ic:'flame'},
  {id:'xp500',name:'500 XP',desc:'Acumulou 500 XP',ic:'star'},
  {id:'xp1000',name:'1.000 XP',desc:'Acumulou 1.000 XP',ic:'star'},
- {id:'train',name:'Treino completo',desc:'Todos os exercícios de um dia',ic:'target'},
- {id:'all',name:'SQL no trabalho',desc:'Trilha de 7 dias completa',ic:'trophy'},
+ {id:'train',name:'Treino completo',desc:'Todos os exercícios de uma etapa',ic:'target'},
+ {id:'all',name:'SQL no trabalho',desc:'Intensivo concluído',ic:'trophy'},
+ {id:'allB',name:'SQL avançado',desc:'Básico ao avançado concluído',ic:'trophy'},
 ];
 function award(id){ if(S.badges[id]) return; S.badges[id]={ts:Date.now()}; const b=BADGES.find(x=>x.id===id); if(b) setTimeout(()=>toast(`Conquista: ${b.name}`,'trophy'),700); }
 function checkBadges(){
   if(S.bestCombo>=5) award('combo5'); if(S.bestCombo>=10) award('combo10');
   const st=streak(); if(st>=3) award('streak3'); if(st>=7) award('streak7');
   if(S.xp>=500) award('xp500'); if(S.xp>=1000) award('xp1000');
-  DAYS.forEach(d=>{ if(isLessonDone(d.n)) award('d'+d.n); const s=exStats(d.n); if(s.done===s.total) award('train'); });
-  if(DAYS.every(d=>isLessonDone(d.n))) award('all');
+  Object.values(MODS).forEach(d=>{ if(isLessonDone(d.n)) award('d'+d.n); const s=exStats(d.n); if(s.done===s.total) award('train'); });
+  if(TRACKS.intensivo.mods.every(isLessonDone)) award('all');
+  if(TRACKS.completa.mods.every(isLessonDone)) award('allB');
 }
 function record(ex, sql, g){
   const st = S.ex[ex.id] || (S.ex[ex.id]={done:false,best:0,attempts:0,xp:0});
@@ -1215,7 +1438,7 @@ function openTables(focus){
    COMPONENTE DE EXERCÍCIO (usado na Trilha e em Exercícios)
    ============================================================ */
 const LV={1:'Fácil',2:'Intermediário',3:'Avançado'};
-function tablesIn(sql){ const s=new Set(); (sql.match(/\b(?:FROM|JOIN)\s+([a-z_]+)/gi)||[]).forEach(m=>{ const n=m.split(/\s+/).pop().toLowerCase(); if(TABLES.some(t=>t.name===n)) s.add(n); }); return [...s]; }
+function tablesIn(sql){ const s=new Set(); (sql.match(/\b(?:FROM|JOIN|UPDATE|INTO|REFERENCES|TABLE|ON)\s+([a-z_]+)/gi)||[]).forEach(m=>{ const n=m.split(/\s+/).pop().toLowerCase(); if(TABLES.some(t=>t.name===n)) s.add(n); }); return [...s]; }
 function quizSQL(ex){ const m=(ex.q||'').match(/<pre class="code">([\s\S]*?)<\/pre>/); return m? m[1].replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&') : null; }
 function tablesForQuiz(ex){ const txt=(ex.q||'').replace(/<[^>]+>/g,' '); return TABLES.map(t=>t.name).filter(n=>new RegExp('\\b'+n+'\\b').test(txt)); }
 function dataPanel(tables, onPick){
@@ -1254,13 +1477,13 @@ function renderExercise(host, ex, opt={}){
   const dp=dataPanel(tablesIn(ex.sol), c=>ed&&ed.insCol(c)); if(dp) colL.appendChild(dp);
   const initial = S.drafts[ex.id]!=null ? S.drafts[ex.id] : (ex.start || (st&&st.last) || '');
   const out=h('<div class="stack gap12"></div>');
-  ed=makeEditor(ex.id, initial, DAYS[(ex.day||1)-1].kw, ()=>verify());
+  ed=makeEditor(ex.id, initial, MODS[ex.day].kw, ()=>verify());
   colR.appendChild(h(`<div class="eyebrow">${ex.type==='fix'?'Corrija a consulta abaixo':'Sua consulta'}</div>`));
   colR.appendChild(ed.el);
   const acts=h(`<div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-a="run">${IC.play.replace('<svg','<svg width="14" height="14"')} Testar</button><button class="btn btn-ghost btn-sm" type="button" data-a="hint">${IC.bulb.replace('<svg','<svg width="15" height="15"')} Dica</button>${ex.start?'<button class="btn btn-ghost btn-sm" type="button" data-a="reset">Restaurar</button>':'<button class="btn btn-ghost btn-sm" type="button" data-a="clear">Limpar</button>'}<span class="grow"></span><button class="btn btn-primary" type="button" data-a="check">Verificar</button></div>`);
   colR.appendChild(acts); colR.appendChild(h('<p class="muted kbd-tip"><b>Testar</b> mostra o resultado sem valer nota · <b>Verificar</b> corrige · Ctrl + Enter</p>')); colR.appendChild(out);
   let hintEl=null;
-  $('[data-a=run]',acts).onclick=()=>{ const r=runSQL(ed.get()); out.innerHTML=''; out.appendChild(h(`<div>${r.ok?tableHTML(r,{cap:'Teste (sem nota)'}):`<div class="err-box">${esc(r.error==='EMPTY'?'Escreva uma consulta primeiro.':r.error)}</div>`}</div>`)); };
+  $('[data-a=run]',acts).onclick=()=>{ const r=runSQL(ed.get(), ex.check); out.innerHTML=''; out.appendChild(h(`<div>${r.ok?tableHTML(r,{cap:ex.check?'Como a tabela ficou (teste, sem nota)':'Teste (sem nota)'}):`<div class="err-box">${esc(r.error==='EMPTY'?'Escreva uma consulta primeiro.':r.error)}</div>`}</div>`)); };
   $('[data-a=hint]',acts).onclick=()=>{ if(hintEl){hintEl.remove();hintEl=null;return;} hintEl=h(`<div class="hint"><b>Dica:</b> ${ex.hint||'Releia o pedido e liste as condições uma a uma.'}</div>`); acts.after(hintEl); };
   if(ex.start) $('[data-a=reset]',acts).onclick=()=>ed.set(ex.start); else $('[data-a=clear]',acts).onclick=()=>{ ed.set(''); ed.focus(); };
   function verify(){
@@ -1337,64 +1560,104 @@ function renderQuiz(colL, colR, ex, opt){
 /* ============================================================
    VIEWS
    ============================================================ */
-let VIEW='trilha', EX_DAY=1;
+let VIEW='trilha', EX_DAY=null;
 function renderChips(bump){ const cs=$('#chipStreak'), cx=$('#chipXp'); const s=streak(), today=!!S.daysXp[dayStr()];
   cs.innerHTML=`<span style="color:${today?'var(--accent-ink)':'var(--fg-2)'}">${IC.flame}</span>${s}`; cx.innerHTML=`<span style="color:var(--accent-ink)">${IC.bolt}</span>${S.xp} XP`;
   if(bump){ cx.classList.remove('bump'); void cx.offsetWidth; cx.classList.add('bump'); } renderCloudBadge(); }
-function nextStep(){ // onde continuar
-  for(const d of DAYS){ if(!isLessonDone(d.n)) return {type:'lesson',day:d.n,label:`Dia ${d.n} · ${d.title}`, sub: S.lessons[d.n]?'Continuar a aula':'Começar a aula'}; }
-  for(const d of DAYS){ const e=EXS[d.n].find(x=>!(S.ex[x.id]&&S.ex[x.id].done)); if(e) return {type:'ex',day:d.n,id:e.id,label:`Dia ${d.n} · Exercício ${e.n}`,sub:e.t}; }
+const pendEx = m => EXS[m].find(x=>!(S.ex[x.id]&&S.ex[x.id].done));
+function nextStep(){ // próximo passo recomendado na trilha
+  const T=track();
+  for(const m of T.mods){
+    if(!isLessonDone(m)) return {type:'lesson',day:m,kicker:modLabel(m)+' · Aula',label:MODS[m].title,sub:S.lessons[m]?'Continuar a aula de onde parou':'Começar a aula'};
+    const p=exStats(m); if(p.done<Math.ceil(p.total/2)){ const e=pendEx(m); return {type:'ex',day:m,id:e.id,kicker:modLabel(m)+' · Exercícios',label:`Exercício ${e.n}: ${e.t}`,sub:`${p.done} de ${p.total} feitos · faça pelo menos ${Math.ceil(p.total/2)} para avançar`}; }
+  }
+  for(const m of T.mods){ const e=pendEx(m); if(e) return {type:'ex',day:m,id:e.id,kicker:modLabel(m)+' · Revisão',label:`Exercício ${e.n}: ${e.t}`,sub:'Trilha principal concluída. Complete os exercícios que faltam.'}; }
   return null;
 }
-function currentDay(){ const n=nextStep(); return n?n.day:7; }
+function currentDay(){ const n=nextStep(); return n?n.day:track().mods[track().mods.length-1]; }
 function greeting(){ const hr=new Date().getHours(); return hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite'; }
+function segBar(T){ const cur=currentDay();
+  return `<div class="tsegs">${T.mods.map(m=>{ const p=modProgress(m); return `<span class="tseg${m===cur?' cur':''}${p.pct===100?' full':''}" title="${esc(modLabel(m)+': '+MODS[m].title)} · ${p.pct}%"><i style="width:${p.pct}%"></i></span>`; }).join('')}</div>`; }
 function renderTrilha(){
-  const v=$('#v-trilha'); const goal=50, today=S.daysXp[dayStr()]||0, pct=Math.min(100,Math.round(today/goal*100));
-  const nx=nextStep(); const ex1=EXS[1].find(x=>!(S.ex[x.id]&&S.ex[x.id].done));
-  const cur=currentDay();
+  const v=$('#v-trilha'); const T=track(); const goal=50, today=S.daysXp[dayStr()]||0, pct=Math.min(100,Math.round(today/goal*100));
+  const nx=nextStep(), cur=currentDay(), tp=trackProgress(), pos=modPos(cur);
+  const node=(m,i)=>{ const p=modProgress(m), done=isLessonDone(m)&&exStats(m).done>=Math.ceil(exStats(m).total/2), isCur=m===cur&&!!nx; const x=Math.round(Math.sin(i*1.05)*70); const left=x>20;
+    return `<div class="node-row" style="--x:${x}"><button class="node ${done?'done':''} ${isCur?'cur':''}" type="button" data-day="${m}" aria-label="${esc(modLabel(m)+': '+MODS[m].title)}" style="--p:${done?0:p.pct}"><span class="prog"></span><span class="disc"><span class="num">${modPos(m)}</span></span>${done?`<span class="chk">${IC.check}</span>`:''}</button><div class="node-label ${left?'left':''}">${isCur?'<span class="tag-now">Você está aqui</span>':''}<b>${MODS[m].title}</b><span>${p.done}/${p.total} atividades · ${p.pct}%</span></div></div>`; };
+  let idx=0;
+  const path = T.groups ? T.groups.map(([g,ms])=>{ const gd=ms.reduce((a,m)=>a+modProgress(m).done,0), gt=ms.reduce((a,m)=>a+modProgress(m).total,0); return `<div class="pgroup"><span class="pill${gd===gt?' l1':''}">${g}</span><span class="muted">${Math.round(gd/gt*100)}%</span></div>`+ms.map(m=>node(m,idx++)).join(''); }).join('') : T.mods.map(m=>node(m,idx++)).join('');
   v.innerHTML=`
-  <div class="hero"><div><div class="eyebrow">${greeting()} · Intensivo MySQL</div><h1>SQL em 7 dias, <span class="script">${esc(firstName())}</span></h1><p>Trilha para a vaga de Analista de Supply Chain: consultar, cruzar tabelas e calcular indicadores para o Power BI.</p></div>
-  <div class="ring" style="--p:${pct}" title="Meta diária"><div><b>${today}</b><span>de ${goal} XP<br>hoje</span></div></div></div>
+  <div class="hero"><div><button class="eyebrow tswitch" type="button" data-switch>${greeting()} · ${esc(T.name)} <span>Trocar</span></button><h1>${esc(T.headline)}${firstName()?`, <span class="script">${esc(firstName())}</span>`:''}</h1><p>${esc(T.lead)}</p></div>
+  <div class="ring" style="--p:${pct}" title="Meta diária de XP"><div><b>${today}</b><span>de ${goal} XP<br>hoje</span></div></div></div>
   ${CLOUD.status==='signed-out'&&!(S.ui&&S.ui.cloudHide)?`<div class="card cloud-banner"><span class="dp-ic">${IC.cloud}</span><div style="flex:1;min-width:0"><b>Salve seu progresso na nuvem</b><span>Entre com Google para continuar no celular ou em outro PC sem perder nada.</span></div><button class="btn btn-dark btn-sm" type="button" data-cloud-in>Entrar</button><button class="iconbtn" type="button" data-cloud-hide aria-label="Dispensar">${IC.x}</button></div>`:''}
-  ${nx?`<button class="resume" type="button" id="resumeBtn"><span class="ico">${IC.play}</span><span><small>${nx.type==='lesson'?'Trilha principal':'Exercícios'}</small><strong>${esc(nx.label)}</strong><span style="opacity:.75;font-size:13px">${esc(nx.sub)}</span></span><span class="go">${IC.next.replace('<svg','<svg width="22" height="22"')}</span></button>`:''}
-  ${(()=>{ const e=EXS[1].find(x=>!(S.ex[x.id]&&S.ex[x.id].done)); return e&&nx&&nx.type==='lesson'?`<button class="card row gap12" type="button" id="resumeEx" style="width:100%;margin-top:8px;padding:12px 14px;text-align:left"><span class="pill rosa">Treino</span><span style="flex:1;min-width:0"><b style="font-size:14px">Dia 1 · Exercício ${e.n}</b><span class="muted" style="display:block;font-size:12.5px">${esc(e.t)}: de onde você parou no ChatGPT</span></span>${IC.next.replace('<svg','<svg width="18" height="18" style="opacity:.5"')}</button>`:''; })()}
-  <div class="sec"><div class="sec-title"><h2>Trilha</h2><span class="muted" style="font-size:13px">Você pode adiantar dias</span></div>
-  <div class="path">${DAYS.map((d,i)=>{ const p=lessonPct(d.n), done=isLessonDone(d.n), isCur=d.n===cur&&!done; const x=Math.round(Math.sin(i*1.05)*70); const left=x>20;
-    return `<div class="node-row" style="transform:translateX(${x}px)"><button class="node ${done?'done':''} ${isCur?'cur':''}" type="button" data-day="${d.n}" aria-label="Dia ${d.n}: ${d.title}" style="--p:${done?0:p}"><span class="prog"></span><span class="disc"><span class="num">${d.n}</span></span>${done?`<span class="chk">${IC.check}</span>`:''}</button><div class="node-label ${left?'left':''}">${isCur?'<span class="tag-now">Você está aqui</span>':''}<b>${d.title}</b><span>${exStats(d.n).done}/${exStats(d.n).total} exercícios</span></div></div>`; }).join('')}</div></div>
-  <div class="sec"><div class="sec-title"><h2>Seu plano</h2></div>
-   <div class="plan"><div><b>7</b><span>dias</span></div><div><b>21h</b><span>3h por dia</span></div><div><b>${Object.values(EXS).flat().length}</b><span>exercícios</span></div><div><b>MySQL</b><span>dialeto</span></div></div>
-   <div class="card" style="margin-top:10px;padding:16px;display:grid;gap:12px"><div class="eyebrow">Como dividir as 3 horas</div><div class="stack gap8" style="font-size:14px">${[['45 min','Explicação e exemplos (Trilha)'],['60 min','Exercícios guiados'],['45 min','Desafios práticos'],['30 min','Revisão e Histórico']].map(([a,b])=>`<div class="row gap12"><span class="pill" style="min-width:64px;justify-content:center">${a}</span><span>${b}</span></div>`).join('')}</div></div>
-   <div class="card" style="margin-top:10px;padding:16px;display:grid;gap:10px"><div class="eyebrow">Ao final dos 7 dias você vai</div><ul class="goals" style="font-size:14.5px">${['Receber uma demanda do gestor e entender quais dados buscar','Identificar as tabelas e cruzá-las com JOIN','Calcular indicadores com GROUP BY e datas','Conferir se o resultado faz sentido','Entregar a consulta pronta para o Power BI'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="card tprog">
+    <div class="tp-top"><div class="tp-pct"><b>${tp.pct}%</b><span>da trilha</span></div><div class="tp-txt"><b>${nx?`${T.unit} ${pos} de ${T.mods.length}: ${esc(MODS[cur].title)}`:'Trilha concluída'}</b><span>${tp.done} de ${tp.total} atividades concluídas</span></div></div>
+    ${segBar(T)}
+    <p class="tp-rule">${IC.flag}<span>Para avançar: conclua a aula e pelo menos metade dos exercícios de cada ${T.unit.toLowerCase()}. Você pode pular para qualquer ${T.unit.toLowerCase()} quando quiser.</span></p>
+  </div>
+  ${nx?`<button class="resume" type="button" id="resumeBtn"><span class="ico">${IC.play}</span><span style="min-width:0"><small>Próximo passo · ${esc(nx.kicker)}</small><strong>${esc(nx.label)}</strong><span style="opacity:.75;font-size:13px">${esc(nx.sub)}</span></span><span class="go">${IC.next.replace('<svg','<svg width="22" height="22"')}</span></button>`:`<div class="card" style="margin-top:8px;padding:16px"><b>Você concluiu toda a trilha.</b> <span class="muted">Que tal experimentar a outra trilha no Perfil?</span></div>`}
+  <div class="sec"><div class="sec-title"><h2>Mapa da trilha</h2><span class="muted" style="font-size:13px">${T.mods.length} ${T.unit.toLowerCase()}s · toque para abrir</span></div>
+  <div class="path">${path}</div></div>
+  <div class="sec"><div class="sec-title"><h2>Como funciona</h2></div>
+   <div class="howto">${[['1','Aula','Explicação curta, exemplos que você executa e desafios guiados.'],['2','Exercícios','Treino com correção automática: nota, onde errou e consulta corrigida.'],['3','Avançar','Com a aula feita e metade dos exercícios, siga para a próxima '+T.unit.toLowerCase()+'.']].map(([n,a,b])=>`<div class="card"><span class="hn">${n}</span><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+   <div class="card" style="margin-top:10px;padding:16px;display:grid;gap:10px"><div class="eyebrow">Ao concluir esta trilha você vai</div><ul class="goals" style="font-size:14.5px">${T.goals.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   </div>`;
+  $('[data-switch]',v).onclick=()=>openTrackPicker();
   const ci=$('[data-cloud-in]',v); if(ci) ci.onclick=cloudSignIn;
   const ch=$('[data-cloud-hide]',v); if(ch) ch.onclick=()=>{ S.ui=S.ui||{}; S.ui.cloudHide=true; save(); renderTrilha(); };
   const rb=$('#resumeBtn',v); if(rb) rb.onclick=()=> nx.type==='lesson'?openLesson(nx.day):openExercise(nx.id);
-  const re=$('#resumeEx',v); if(re) re.onclick=()=>openExercise(EXS[1].find(x=>!(S.ex[x.id]&&S.ex[x.id].done)).id);
   $$('.node',v).forEach(b=>b.onclick=()=>openDaySheet(+b.dataset.day));
 }
-function openDaySheet(n){ const d=DAYS[n-1], p=lessonPct(n), s=exStats(n), done=isLessonDone(n);
-  openSheet(`<div><div class="eyebrow">Dia ${n} de 7</div><h3>${d.title}</h3></div><p class="muted" style="font-size:14px">${d.topics}</p>
-   <div class="card" style="padding:14px;display:grid;gap:12px"><div class="stack gap4"><div class="row" style="justify-content:space-between;font-size:13px"><span>Aula</span><b>${done?'Concluída':p+'%'}</b></div><div class="bar"><i style="width:${done?100:p}%"></i></div></div><div class="stack gap4"><div class="row" style="justify-content:space-between;font-size:13px"><span>Exercícios</span><b>${s.done}/${s.total}</b></div><div class="bar dark"><i style="width:${s.done/s.total*100}%"></i></div></div></div>
+function openDaySheet(n){ const d=MODS[n], p=lessonPct(n), s=exStats(n), done=isLessonDone(n), T=track(), need=Math.ceil(s.total/2);
+  openSheet(`<div><div class="eyebrow">${modLabel(n)} de ${T.mods.length}</div><h3>${d.title}</h3></div><p class="muted" style="font-size:14px">${d.topics}</p>
+   <div class="card" style="padding:14px;display:grid;gap:12px"><div class="stack gap4"><div class="row" style="justify-content:space-between;font-size:13px"><span>1 · Aula</span><b>${done?'Concluída':p+'%'}</b></div><div class="bar"><i style="width:${done?100:p}%"></i></div></div><div class="stack gap4"><div class="row" style="justify-content:space-between;font-size:13px"><span>2 · Exercícios <span class="muted">(meta: ${need})</span></span><b>${s.done}/${s.total}</b></div><div class="bar dark"><i style="width:${s.done/s.total*100}%"></i></div></div></div>
    <button class="btn btn-primary btn-block" type="button" data-go="lesson">${done?'Revisar aula':S.lessons[n]?'Continuar aula':'Começar aula'}</button>
-   <button class="btn btn-ghost btn-block" type="button" data-go="ex">Exercícios do Dia ${n}</button>`, (sh,close)=>{
+   <button class="btn btn-ghost btn-block" type="button" data-go="ex">Exercícios desta ${T.unit.toLowerCase()}</button>`, (sh,close)=>{
      $('[data-go=lesson]',sh).onclick=()=>{close();setTimeout(()=>openLesson(n),200);};
      $('[data-go=ex]',sh).onclick=()=>{close();EX_DAY=n;go('exercicios');}; }); }
 
 function renderExercicios(){
-  const v=$('#v-exercicios'); const d=DAYS[EX_DAY-1], s=exStats(EX_DAY);
-  const best=EXS[EX_DAY].reduce((a,e)=>a+((S.ex[e.id]&&S.ex[e.id].best)||0),0);
-  v.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="sec-title"><h2>Exercícios</h2><span class="muted" style="font-size:13px">${Object.values(EXS).flat().filter(e=>S.ex[e.id]&&S.ex[e.id].done).length}/${Object.values(EXS).flat().length} feitos</span></div>
-  <div class="seg" id="daySeg"><span class="ind"></span>${DAYS.map(x=>`<button type="button" data-d="${x.n}" class="${x.n===EX_DAY?'on':''}">Dia ${x.n}</button>`).join('')}</div>
-  <div class="card dayhead"><div class="eyebrow">Dia ${d.n} · ${d.topics}</div><h2>${d.title}</h2><div class="row gap12"><div class="bar" style="flex:1"><i style="width:${s.done/s.total*100}%"></i></div><b style="font-size:13px;font-variant-numeric:tabular-nums">${s.done}/${s.total}</b></div>
-  <div class="row gap8" style="flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="nextPend">${s.done===s.total?'Refazer o primeiro':'Próximo pendente'}</button><button class="btn btn-ghost btn-sm" type="button" id="openLes">Aula do dia</button><span class="muted" style="font-size:12.5px;margin-left:auto">Média ${s.done?(best/Math.max(1,EXS[EX_DAY].filter(e=>S.ex[e.id]).length)).toFixed(1):'–'}</span></div></div>
+  const T=track(); if(!EX_DAY||!T.mods.includes(EX_DAY)) EX_DAY=currentDay();
+  const v=$('#v-exercicios'); const d=MODS[EX_DAY], s=exStats(EX_DAY), all=T.mods.flatMap(m=>EXS[m]);
+  const tried=EXS[EX_DAY].filter(e=>S.ex[e.id]&&S.ex[e.id].attempts), best=tried.reduce((a,e)=>a+(S.ex[e.id].best||0),0);
+  v.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="sec-title"><h2>Exercícios</h2><span class="muted" style="font-size:13px">${all.filter(e=>S.ex[e.id]&&S.ex[e.id].done).length}/${all.length} na trilha</span></div>
+  <div class="seg" id="daySeg"><span class="ind"></span>${T.mods.map(m=>{ const st=exStats(m); return `<button type="button" data-d="${m}" class="${m===EX_DAY?'on':''}"><span class="segn">${modPos(m)}</span> ${esc(MODS[m].short)}${st.done===st.total?' ✓':''}</button>`; }).join('')}</div>
+  <div class="card dayhead"><div class="eyebrow">${modLabel(EX_DAY)} · ${d.topics}</div><h2>${d.title}</h2><div class="row gap12"><div class="bar" style="flex:1"><i style="width:${s.done/s.total*100}%"></i></div><b style="font-size:13px;font-variant-numeric:tabular-nums">${s.done}/${s.total}</b></div>
+  <div class="row gap8" style="flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="nextPend">${s.done===s.total?'Refazer o primeiro':'Próximo pendente'}</button><button class="btn btn-ghost btn-sm" type="button" id="openLes">${isLessonDone(EX_DAY)?'Revisar aula':'Ir para a aula'}</button><span class="muted" style="font-size:12.5px;margin-left:auto">Média ${tried.length?(best/tried.length).toFixed(1):'–'}</span></div></div>
   <div class="list">${EXS[EX_DAY].map(e=>{ const st=S.ex[e.id]; const cls=st&&st.done?'done':st&&st.attempts?'part':''; return `<button class="cell ${cls}" type="button" data-id="${e.id}"><span class="n">${st&&st.done?IC.check.replace('<svg','<svg width="16" height="16"'):e.n}</span><span class="tx"><b>${esc(e.t)}</b><span>${LV[e.lvl]}${e.type==='fix'?' · Encontre o erro':e.type==='quiz'?' · Teste':''}${st&&st.attempts?` · ${st.attempts} tentativa${st.attempts>1?'s':''}`:''}</span></span>${st&&st.attempts?`<span class="sc" style="color:${st.done?'var(--ok)':'var(--warn)'}">${st.best}/10</span>`:''}<span class="chev">${IC.next.replace('<svg','<svg width="18" height="18"')}</span></button>`; }).join('')}</div></div>`;
   const seg=$('#daySeg',v); placeInd(seg);
   $$('button',seg).forEach(b=>b.onclick=()=>{ EX_DAY=+b.dataset.d; $$('button',seg).forEach(x=>x.classList.toggle('on',x===b)); placeInd(seg); setTimeout(renderExercicios,180); });
   $$('.cell',v).forEach(c=>c.onclick=()=>openExercise(c.dataset.id));
-  $('#nextPend',v).onclick=()=>{ const e=EXS[EX_DAY].find(x=>!(S.ex[x.id]&&S.ex[x.id].done))||EXS[EX_DAY][0]; openExercise(e.id); };
+  $('#nextPend',v).onclick=()=>{ const e=pendEx(EX_DAY)||EXS[EX_DAY][0]; openExercise(e.id); };
   $('#openLes',v).onclick=()=>openLesson(EX_DAY);
 }
 function placeInd(seg){ const on=$('button.on',seg), ind=$('.ind',seg); if(!on) return; ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px)`; if(seg.scrollWidth>seg.clientWidth) seg.scrollTo({left:on.offsetLeft-seg.clientWidth/2+on.offsetWidth/2,behavior:'smooth'}); }
+
+/* Seletor de trilha */
+function openTrackPicker(first){
+  const old=$('#picker'); if(old) old.remove();
+  let sel=S.track||null;
+  const el=h(`<div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pkTitle"><div class="pk-in">
+    <div class="row" style="justify-content:space-between"><div class="logo">SQL<b>ingo</b><i>////</i></div>${first?'':`<button class="iconbtn" type="button" data-close aria-label="Fechar">${IC.x}</button>`}</div>
+    <div class="pk-head"><div class="eyebrow">${first?'Bem-vindo ao SQLingo':'Sua trilha'}</div><h2 id="pkTitle">${first?'Escolha sua trilha':'Trocar de trilha'}</h2><p>${first?'Toque na trilha que combina com seu objetivo e depois em <b>Começar</b>.':'O que você já fez nas etapas em comum continua contando nas duas trilhas.'}</p></div>
+    <div class="tcards">${Object.values(TRACKS).map(T=>`<button type="button" class="tcard${sel===T.id?' sel':''}" data-t="${T.id}" aria-pressed="${sel===T.id}">
+      <span class="tc-check">${IC.check}</span>
+      <span class="tc-tags"><span class="pill rosa">${T.tag}</span><span class="pill">${T.hours}</span>${T.badge?`<span class="pill l1">${T.badge}</span>`:''}</span>
+      <h3>${T.name}</h3><p>${T.desc}</p>
+      <span class="tc-mods">${T.mods.map(m=>`<i>${esc(MODS[m].short)}</i>`).join('')}</span>
+      ${S.track?`<span class="tc-prog"><span class="bar"><i style="width:${trackProgress(T).pct}%"></i></span><span>${trackProgress(T).pct}% feito</span></span>`:''}
+    </button>`).join('')}</div>
+    <div class="pk-foot"><button class="btn btn-primary btn-block" type="button" data-go ${sel?'':'disabled'}>${sel?(first?'Começar: ':'Seguir com: ')+TRACKS[sel].name:'Selecione uma trilha acima'}</button>
+    ${first&&!CLOUD.user&&!['file','unavailable'].includes(CLOUD.status)?`<button class="pk-link" type="button" data-login>Já escolheu em outro aparelho? <b>Entrar com Google</b></button>`:''}
+    <p class="muted pk-note">Você pode trocar a qualquer momento em <b>Perfil → Sua trilha</b>.</p></div>
+  </div></div>`);
+  document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add('on')); document.body.style.overflow='hidden';
+  const go_=$('[data-go]',el);
+  $$('.tcard',el).forEach(c=>c.onclick=()=>{ sel=c.dataset.t; $$('.tcard',el).forEach(x=>{ x.classList.toggle('sel',x===c); x.setAttribute('aria-pressed',x===c); }); go_.disabled=false; go_.textContent=(first?'Começar: ':(sel===S.track?'Seguir com: ':'Mudar para: '))+TRACKS[sel].name; go_.classList.remove('bump'); void go_.offsetWidth; go_.classList.add('bump'); });
+  go_.onclick=()=>{ if(!sel) return; const changed=sel!==S.track; S.track=sel; S.trackAt=Date.now(); EX_DAY=null; save(); closeTrackPicker(); go('trilha'); if(changed) toast(first?`Trilha escolhida: ${TRACKS[sel].name}`:`Agora você está em: ${TRACKS[sel].name}`,'flag'); };
+  const cl=$('[data-close]',el); if(cl) cl.onclick=closeTrackPicker;
+  const lg=$('[data-login]',el); if(lg) lg.onclick=cloudSignIn;
+}
+function closeTrackPicker(){ const el=$('#picker'); if(!el) return; el.classList.remove('on'); document.body.style.overflow=''; setTimeout(()=>el.remove(),450); }
 
 let H_FILTER='all';
 function renderHistorico(){
@@ -1405,7 +1668,7 @@ function renderHistorico(){
   v.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="sec-title"><h2>Histórico</h2></div>
   <div class="stats"><div class="stat"><b>${n}</b><span>tentativas</span></div><div class="stat"><b>${n?Math.round(okc/n*100):0}%</b><span>acerto</span></div><div class="stat"><b>${avg.toFixed(1)}</b><span>nota média</span></div></div>
   <div class="seg" id="hSeg" style="margin-top:14px"><span class="ind"></span><button type="button" data-f="all" class="${H_FILTER==='all'?'on':''}">Tudo</button><button type="button" data-f="ok" class="${H_FILTER==='ok'?'on':''}">Acertos</button><button type="button" data-f="err" class="${H_FILTER==='err'?'on':''}">Para revisar</button></div>
-  ${Object.keys(groups).length?Object.entries(groups).map(([k,items])=>`<div class="hgroup"><div class="eyebrow">${label(k)}</div>${items.map((x,i)=>{ const c=x.score>=9?'good':x.score>=6?'mid':'bad'; const t=new Date(x.ts); return `<div class="hitem" data-i="${S.history.indexOf(x)}"><button type="button"><span class="score ${c}">${Number.isInteger(x.score)?x.score:x.score.toFixed(1)}</span><span class="tx"><b>${esc(x.title)}</b><span>${x.kind==='lesson'?'Trilha':'Exercícios'} · Dia ${x.day} · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}${x.src==='chatgpt'?'<span class="src">ChatGPT</span>':''}</span></span><span class="chev" style="opacity:.5">${IC.next.replace('<svg','<svg width="16" height="16"')}</span></button><div class="body"><div><div class="in">${codeBlock(x.sql)}${x.note?`<div class="item ${c==='good'?'ok':c==='mid'?'tip':'err'}"><div>${esc(x.note)}</div></div>`:''}<button class="btn btn-ghost btn-sm" type="button" data-open="${x.id}" style="justify-self:start">Abrir exercício</button></div></div></div></div>`; }).join('')}</div>`).join(''):`<div class="card" style="margin-top:16px;padding:24px;text-align:center" class="muted">Nada por aqui ainda. Resolva um exercício e ele aparece no histórico.</div>`}</div>`;
+  ${Object.keys(groups).length?Object.entries(groups).map(([k,items])=>`<div class="hgroup"><div class="eyebrow">${label(k)}</div>${items.map((x,i)=>{ const c=x.score>=9?'good':x.score>=6?'mid':'bad'; const t=new Date(x.ts); return `<div class="hitem" data-i="${S.history.indexOf(x)}"><button type="button"><span class="score ${c}">${Number.isInteger(x.score)?x.score:x.score.toFixed(1)}</span><span class="tx"><b>${esc(x.title)}</b><span>${x.kind==='lesson'?'Aula':'Exercícios'} · ${esc(MODS[x.day].short)} · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}${x.src==='chatgpt'?'<span class="src">ChatGPT</span>':''}</span></span><span class="chev" style="opacity:.5">${IC.next.replace('<svg','<svg width="16" height="16"')}</span></button><div class="body"><div><div class="in">${codeBlock(x.sql)}${x.note?`<div class="item ${c==='good'?'ok':c==='mid'?'tip':'err'}"><div>${esc(x.note)}</div></div>`:''}<button class="btn btn-ghost btn-sm" type="button" data-open="${x.id}" style="justify-self:start">Abrir exercício</button></div></div></div></div>`; }).join('')}</div>`).join(''):`<div class="card" style="margin-top:16px;padding:24px;text-align:center" class="muted">Nada por aqui ainda. Resolva um exercício e ele aparece no histórico.</div>`}</div>`;
   const seg=$('#hSeg',v); placeInd(seg); $$('button',seg).forEach(b=>b.onclick=()=>{ H_FILTER=b.dataset.f; $$('button',seg).forEach(x=>x.classList.toggle('on',x===b)); placeInd(seg); setTimeout(renderHistorico,160); });
   $$('.hitem>button',v).forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
   $$('[data-open]',v).forEach(b=>b.onclick=()=>{ const e=ALL_EX[b.dataset.open]; if(e.kind==='lesson') openLesson(e.day,e.step); else openExercise(e.id); });
@@ -1415,15 +1678,16 @@ function renderPerfil(){
   const v=$('#v-perfil'); const lv=level(); const st=streak(); const done=Object.values(S.ex).filter(x=>x.done).length; const total=Object.keys(ALL_EX).length;
   const tagc={}; S.history.forEach(x=>(x.tags||[]).forEach(t=>tagc[t]=(tagc[t]||0)+1)); const weak=Object.entries(tagc).sort((a,b)=>b[1]-a[1]).slice(0,4);
   v.innerHTML=`<div class="sec">
-  <div class="profile"><span class="slashes">////</span><div class="nm">${esc(firstName())}</div><div><small>Nível ${lv.n}</small><div class="lv">${lv.name}</div></div><div class="stack gap4"><div class="bar"><i style="width:${lv.into/lv.need*100}%"></i></div><small>${lv.into}/${lv.need} XP para o próximo nível</small></div></div>
+  <div class="profile"><span class="slashes">////</span><div class="nm">${esc(firstName()||'Você')}</div><div><small>Nível ${lv.n}</small><div class="lv">${lv.name}</div></div><div class="stack gap4"><div class="bar"><i style="width:${lv.into/lv.need*100}%"></i></div><small>${lv.into}/${lv.need} XP para o próximo nível</small></div></div>
   <div id="cloudCard" style="margin-top:10px">${cloudCardHTML()}</div>
+  <div class="card tcard-mini" style="margin-top:10px"><div class="row gap12"><span class="dp-ic">${IC.flag}</span><div style="flex:1;min-width:0"><span class="eyebrow">Sua trilha</span><b>${esc(track().name)}</b><span class="muted">${trackProgress().done} de ${trackProgress().total} atividades · ${trackProgress().pct}%</span></div><button class="btn btn-dark btn-sm" type="button" data-switch>Trocar trilha</button></div><div class="bar"><i style="width:${trackProgress().pct}%"></i></div></div>
   <div class="stats" style="margin-top:10px"><div class="stat"><b>${S.xp}</b><span>XP total</span></div><div class="stat"><b>${st}</b><span>dia${st!==1?'s':''} seguidos</span></div><div class="stat"><b>${done}</b><span>de ${total} feitos</span></div></div>
-  <div class="sec-title" style="margin-top:24px"><h2>Domínio por dia</h2></div>
-  <div class="card mastery">${DAYS.map(d=>{ const s=exStats(d.n), p=isLessonDone(d.n)?100:lessonPct(d.n); return `<div class="r"><b>Dia ${d.n}</b><div class="two"><div class="bar"><i style="width:${p}%"></i></div><div class="bar dark"><i style="width:${s.done/s.total*100}%"></i></div></div><span class="muted" style="text-align:right;font-variant-numeric:tabular-nums">${s.done}/${s.total}</span></div>`; }).join('')}<div class="legend"><span><i style="background:var(--accent)"></i>aula</span><span><i style="background:var(--brand)"></i>exercícios</span></div></div>
+  <div class="sec-title" style="margin-top:24px"><h2>Domínio por ${track().unit.toLowerCase()}</h2></div>
+  <div class="card mastery">${track().mods.map(n=>MODS[n]).map(d=>{ const s=exStats(d.n), p=isLessonDone(d.n)?100:lessonPct(d.n); return `<div class="r" title="${esc(d.title)}"><b>${modPos(d.n)} · ${esc(d.short)}</b><div class="two"><div class="bar"><i style="width:${p}%"></i></div><div class="bar dark"><i style="width:${s.done/s.total*100}%"></i></div></div><span class="muted" style="text-align:right;font-variant-numeric:tabular-nums">${s.done}/${s.total}</span></div>`; }).join('')}<div class="legend"><span><i style="background:var(--accent)"></i>aula</span><span><i style="background:var(--brand)"></i>exercícios</span></div></div>
   <div class="sec-title" style="margin-top:24px"><h2>Pontos de atenção</h2></div>
   <div class="weak">${weak.length?weak.map(([t,c])=>`<div class="w"><b>${(TAGS[t]||[t])[0]}</b><em>${c}×</em><span>${(TAGS[t]||['',''])[1]}</span></div>`).join(''):'<div class="card" style="padding:16px" class="muted">Sem erros registrados. Continue assim.</div>'}</div>
-  <div class="sec-title" style="margin-top:24px"><h2>Conquistas</h2><span class="muted" style="font-size:13px">${Object.keys(S.badges).length}/${BADGES.length}</span></div>
-  <div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?'got':''}"><span class="bi">${IC[b.ic]}</span><b>${b.name}</b><span class="muted">${b.desc}</span></div>`).join('')}</div>
+  <div class="sec-title" style="margin-top:24px"><h2>Conquistas</h2><span class="muted" style="font-size:13px">${BADGES.filter(b=>!b.mod||track().mods.includes(b.mod)).filter(b=>S.badges[b.id]).length}/${BADGES.filter(b=>!b.mod||track().mods.includes(b.mod)).length}</span></div>
+  <div class="badges">${BADGES.filter(b=>!b.mod||track().mods.includes(b.mod)).map(b=>`<div class="badge ${S.badges[b.id]?'got':''}"><span class="bi">${IC[b.ic]}</span><b>${b.name}</b><span class="muted">${b.desc}</span></div>`).join('')}</div>
   <div class="sec-title" style="margin-top:24px"><h2>Ajustes</h2></div>
   <div class="card" style="padding:16px;display:grid;gap:16px">
    <div class="stack gap8"><div class="eyebrow">Aparência</div><div class="seg" id="thSeg"><span class="ind"></span>${[['system','Sistema'],['light','Claro'],['dark','Escuro']].map(([k,l])=>`<button type="button" data-t="${k}" class="${S.theme===k?'on':''}">${l}</button>`).join('')}</div></div>
@@ -1431,10 +1695,11 @@ function renderPerfil(){
    <div class="stack gap8"><div class="eyebrow">Recomeçar</div><button class="btn btn-line btn-sm" type="button" id="rst" style="justify-self:start;color:var(--bad)">Apagar progresso</button><div id="rstArea"></div></div>
   </div></div>`;
   bindCloudCard(v);
+  $('[data-switch]',v).onclick=()=>openTrackPicker();
   const seg=$('#thSeg',v); placeInd(seg); $$('button',seg).forEach(b=>b.onclick=()=>{ S.theme=b.dataset.t; save(); applyTheme(); $$('button',seg).forEach(x=>x.classList.toggle('on',x===b)); placeInd(seg); });
   $('#bkCopy',v).onclick=async()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify(S)))); try{ await navigator.clipboard.writeText(code); toast('Código copiado','check'); }catch(e){ $('#bkArea',v).innerHTML=`<textarea class="plain" id="bkTxt" readonly>${code}</textarea>`; const t=$('#bkTxt',v); t.focus(); t.select(); toast('Selecione e copie o código','check'); } };
   $('#bkImp',v).onclick=()=>{ $('#bkArea',v).innerHTML=`<textarea class="plain" id="bkIn" placeholder="Cole o código aqui"></textarea><button class="btn btn-primary btn-sm" type="button" id="bkGo" style="justify-self:start">Importar</button>`; $('#bkGo',v).onclick=()=>{ try{ const s=JSON.parse(decodeURIComponent(escape(atob($('#bkIn',v).value.trim())))); if(s.v!==1) throw 0; S=s; save(); applyTheme(); refreshViews(); renderChips(); toast('Progresso importado','check'); }catch(e){ toast('Código inválido. Copie de novo, por completo.','x'); } }; };
-  $('#rst',v).onclick=()=>{ $('#rstArea',v).innerHTML=`<div class="confirm"><b style="color:var(--bad)">Apagar todo o progresso?</b><span style="font-size:13.5px">XP, histórico e conquistas serão removidos. O histórico do ChatGPT volta como no início.</span><div class="row gap8"><button class="btn btn-sm" type="button" id="rstYes" style="background:var(--bad);color:#fff">Apagar</button><button class="btn btn-ghost btn-sm" type="button" id="rstNo">Cancelar</button></div></div>`; $('#rstNo',v).onclick=()=>$('#rstArea',v).innerHTML=''; $('#rstYes',v).onclick=()=>{ const th=S.theme; S=seedState(); S.theme=th; save(); refreshViews(); renderChips(); toast('Progresso reiniciado','check'); }; };
+  $('#rst',v).onclick=()=>{ $('#rstArea',v).innerHTML=`<div class="confirm"><b style="color:var(--bad)">Apagar todo o progresso?</b><span style="font-size:13.5px">XP, histórico e conquistas serão removidos. Você volta para a escolha de trilha.</span><div class="row gap8"><button class="btn btn-sm" type="button" id="rstYes" style="background:var(--bad);color:#fff">Apagar</button><button class="btn btn-ghost btn-sm" type="button" id="rstNo">Cancelar</button></div></div>`; $('#rstNo',v).onclick=()=>$('#rstArea',v).innerHTML=''; $('#rstYes',v).onclick=()=>{ const th=S.theme; S=seedState(); S.theme=th; save(); refreshViews(); renderChips(); toast('Progresso reiniciado','check'); EX_DAY=null; openTrackPicker(true); }; };
 }
 const RENDER={trilha:renderTrilha,exercicios:renderExercicios,historico:renderHistorico,perfil:renderPerfil};
 function refreshViews(){ RENDER[VIEW](); }
@@ -1453,10 +1718,10 @@ window.addEventListener('resize',()=>{ const on=$('.tab.on'); if(on){ const ind=
 function openExercise(id){
   const ex=ALL_EX[id]; if(ex.kind==='lesson') return openLesson(ex.day, ex.step);
   const p=$('#push'); const list=EXS[ex.day]; const i=list.indexOf(ex);
-  p.innerHTML=`<div class="navbar"><div class="wrap wide"><button class="back" type="button" data-back>${IC.back}Exercícios</button><div class="ttl">Dia ${ex.day} · ${ex.n} de ${list.length}</div><button class="iconbtn" type="button" data-prev aria-label="Anterior" ${i===0?'disabled style="opacity:.35"':''}>${IC.back}</button><button class="iconbtn" type="button" data-next aria-label="Próximo" ${i===list.length-1?'disabled style="opacity:.35"':''}>${IC.next}</button></div></div><div class="wrap wide"><div class="ex" id="pushEx"></div><div id="pushNext"></div></div>`;
+  p.innerHTML=`<div class="navbar"><div class="wrap wide"><button class="back" type="button" data-back>${IC.back}Exercícios</button><div class="ttl">${esc(modLabel(ex.day))} · ${ex.n} de ${list.length}</div><button class="iconbtn" type="button" data-prev aria-label="Anterior" ${i===0?'disabled style="opacity:.35"':''}>${IC.back}</button><button class="iconbtn" type="button" data-next aria-label="Próximo" ${i===list.length-1?'disabled style="opacity:.35"':''}>${IC.next}</button></div></div><div class="wrap wide"><div class="ex" id="pushEx"></div><div id="pushNext"></div></div>`;
   const host=$('#pushEx',p);
   const showNext=()=>{ const nb=$('#pushNext',p); if(i<list.length-1) nb.innerHTML=`<button class="btn btn-primary btn-block" type="button" style="margin-bottom:24px">Próximo exercício ${IC.next.replace('<svg','<svg width="18" height="18"')}</button>`, $('button',nb).onclick=()=>openExercise(list[i+1].id); else nb.innerHTML=`<button class="btn btn-dark btn-block" type="button" style="margin-bottom:24px">Voltar para a lista</button>`, $('button',nb).onclick=closePush; };
-  renderExercise(host, ex, {badge:`<span class="pill">Dia ${ex.day} · Ex. ${ex.n}</span>`, onDone:showNext});
+  renderExercise(host, ex, {badge:`<span class="pill">${esc(modLabel(ex.day))} · Ex. ${ex.n}</span>`, onDone:showNext});
   if(S.ex[ex.id]&&S.ex[ex.id].done) showNext();
   $('[data-back]',p).onclick=closePush;
   const pv=$('[data-prev]',p), nv=$('[data-next]',p); if(i>0) pv.onclick=()=>openExercise(list[i-1].id); if(i<list.length-1) nv.onclick=()=>openExercise(list[i+1].id);
@@ -1480,7 +1745,7 @@ function openLesson(day, pos){
 function closeLesson(){ const el=$('#lesson'); el.classList.remove('on'); el.setAttribute('aria-hidden','true'); document.body.style.overflow=''; refreshViews(); }
 function stepId(s){ return s.t==='ex'?s.ex.id:s.t==='quiz'?s.id:null; }
 function renderStep(back){
-  const steps=LESSONS[L.day], s=steps[L.pos], w=$('#lWrap'), d=DAYS[L.day-1];
+  const steps=LESSONS[L.day], s=steps[L.pos], w=$('#lWrap'), d=MODS[L.day];
   S.lessons[L.day]=Object.assign(S.lessons[L.day]||{}, {pos:Math.max(L.pos,(S.lessons[L.day]&&S.lessons[L.day].pos)||0)}); save();
   $('#lBar').style.width=((L.pos+1)/steps.length*100)+'%'; $('#lCnt').textContent=`${L.pos+1}/${steps.length}`;
   $('#lPrev').disabled=L.pos===0;
@@ -1488,7 +1753,7 @@ function renderStep(back){
   const step=h(`<div class="l-step${back?' back':''}"></div>`); w.innerHTML=''; w.appendChild(step);
   const next=$('#lNext'), skip=$('#lSkip');
   if(s.t==='teach'){
-    step.innerHTML=`<div class="teach"><div class="ex-badge">${IC.book.replace('<svg','<svg width="15" height="15"')} Dia ${L.day} · ${esc(d.title)}</div><h2>${esc(s.title)}</h2><div class="body">${s.body}</div>${s.code?`<div class="stack gap8">${codeBlock(s.code)}<div class="row gap8"><button class="btn btn-dark btn-sm" type="button" data-run>${IC.play.replace('<svg','<svg width="14" height="14"')} Executar exemplo</button><button class="btn btn-ghost btn-sm" type="button" data-tables>${IC.table.replace('<svg','<svg width="15" height="15"')} Tabelas</button></div><div data-out></div></div>`:''}</div>`;
+    step.innerHTML=`<div class="teach"><div class="ex-badge">${IC.book.replace('<svg','<svg width="15" height="15"')} ${esc(modLabel(L.day))} · ${esc(d.title)}</div><h2>${esc(s.title)}</h2><div class="body">${s.body}</div>${s.code?`<div class="stack gap8">${codeBlock(s.code)}<div class="row gap8"><button class="btn btn-dark btn-sm" type="button" data-run>${IC.play.replace('<svg','<svg width="14" height="14"')} Executar exemplo</button><button class="btn btn-ghost btn-sm" type="button" data-tables>${IC.table.replace('<svg','<svg width="15" height="15"')} Tabelas</button></div><div data-out></div></div>`:''}</div>`;
     if(s.code){ $('[data-run]',step).onclick=()=>{ const r=runSQL(s.code); $('[data-out]',step).innerHTML=r.ok?tableHTML(r,{cap:'Resultado do exemplo'}):`<div class="err-box">${esc(r.error)}</div>`; }; $('[data-tables]',step).onclick=()=>openTables(); }
     skip.hidden=true; next.disabled=false; next.textContent= L.pos===steps.length-1?'Concluir aula':'Continuar';
   } else {
@@ -1503,18 +1768,18 @@ function advance(){
   const steps=LESSONS[L.day];
   if(L.pos<steps.length-1){ L.pos++; renderStep(); return; }
   const pending=lessonTasks(L.day).filter(([s])=>!(S.ex[stepId(s)]&&S.ex[stepId(s)].done));
-  if(pending.length){ toast(`Faltam ${pending.length} desafio${pending.length>1?'s':''} para concluir o dia`,'target'); L.pos=pending[0][1]; renderStep(); return; }
+  if(pending.length){ toast(`Faltam ${pending.length} desafio${pending.length>1?'s':''} para concluir a aula`,'target'); L.pos=pending[0][1]; renderStep(); return; }
   const first=!S.lessons[L.day].complete; S.lessons[L.day].complete=true; S.lessons[L.day].pos=steps.length-1;
   if(first){ addXp(30); checkBadges(); } save();
   celebrate(L.day, first);
 }
 function celebrate(day, first){
-  const c=$('#celebrate'); const s=exStats(day); const d=DAYS[day-1];
-  c.innerHTML=`<div class="in"><div class="script">muito bem</div><h2>Dia ${day}<br>concluído</h2><p style="opacity:.8">${esc(d.title)} · ${d.topics}</p><div class="xp"><div><b>${first?'+30':'✓'}</b><span>${first?'XP bônus':'revisado'}</span></div><div><b>${streak()}</b><span>dias seguidos</span></div><div><b>${s.done}/${s.total}</b><span>exercícios</span></div></div><div class="stack gap8" style="width:100%;margin-top:8px"><button class="btn btn-primary btn-block" type="button" data-c="ex">Treinar exercícios do Dia ${day}</button>${day<7?`<button class="btn btn-block" type="button" data-c="next" style="background:rgba(240,229,219,.12);color:var(--on-brand)">Ir para o Dia ${day+1}</button>`:''}<button class="btn btn-block" type="button" data-c="close" style="color:var(--on-brand);opacity:.8">Voltar à trilha</button></div></div>`;
+  const c=$('#celebrate'); const s2=exStats(day); const d=MODS[day]; const T=track(); const i=T.mods.indexOf(day); const nxt=i>=0&&i<T.mods.length-1?T.mods[i+1]:null; const tp=trackProgress();
+  c.innerHTML=`<div class="in"><div class="script">muito bem</div><h2>Aula<br>concluída</h2><p style="opacity:.8">${esc(modLabel(day))} · ${esc(d.title)}</p><div class="xp"><div><b>${first?'+30':'✓'}</b><span>${first?'XP bônus':'revisado'}</span></div><div><b>${tp.pct}%</b><span>da trilha</span></div><div><b>${s2.done}/${s2.total}</b><span>exercícios</span></div></div><p style="opacity:.75;font-size:14px">Agora faça pelo menos ${Math.ceil(s2.total/2)} exercícios desta ${T.unit.toLowerCase()} para fixar.</p><div class="stack gap8" style="width:100%;margin-top:4px"><button class="btn btn-primary btn-block" type="button" data-c="ex">Treinar os exercícios</button>${nxt?`<button class="btn btn-block" type="button" data-c="next" style="background:rgba(240,229,219,.12);color:var(--on-brand)">Pular para ${esc(modLabel(nxt))}: ${esc(MODS[nxt].title)}</button>`:''}<button class="btn btn-block" type="button" data-c="close" style="color:var(--on-brand);opacity:.8">Voltar à trilha</button></div></div>`;
   c.classList.add('on'); confetti(80);
   const off=()=>c.classList.remove('on');
   $('[data-c=ex]',c).onclick=()=>{ off(); closeLesson(); EX_DAY=day; go('exercicios'); };
-  const nb=$('[data-c=next]',c); if(nb) nb.onclick=()=>{ off(); openLesson(day+1,0); };
+  const nb=$('[data-c=next]',c); if(nb) nb.onclick=()=>{ off(); openLesson(nxt,0); };
   $('[data-c=close]',c).onclick=()=>{ off(); closeLesson(); go('trilha'); };
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#celebrate').classList.contains('on')) return; if($('.sheet')) return; if($('#lesson').classList.contains('on')) closeLesson(); else if($('#push').classList.contains('on')) closePush(); } });
@@ -1525,12 +1790,12 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#celebrate'
 const FB_CONFIG={apiKey:"AIzaSyBZTesvaOGRbjDyFjHdimSyNaWfqnB3oKw",authDomain:"sqlingo-c466f.firebaseapp.com",projectId:"sqlingo-c466f",storageBucket:"sqlingo-c466f.firebasestorage.app",messagingSenderId:"87592256919",appId:"1:87592256919:web:f4f057b541c32e0dbeb0d2"};
 const FB_V='10.12.2', SITE_URL='https://lucasmelot.github.io/sqlingo/';
 const CLOUD={status:'loading',user:null,last:null,err:null,db:null,unsub:null,applying:false};
-function firstName(){ const n=CLOUD.user&&CLOUD.user.displayName; return n? n.split(' ')[0] : 'Lucas'; }
+function firstName(){ const n=CLOUD.user&&CLOUD.user.displayName; return n? n.split(' ')[0] : ''; }
 function canon(o){ if(Array.isArray(o)) return '['+o.map(canon).join(',')+']'; if(o&&typeof o==='object') return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}'; return JSON.stringify(o); }
 const nx = x => ({done:!!x.done,best:x.best||0,attempts:x.attempts||0,xp:x.xp||0,last:x.last||'',seen:!!x.seen});
 const nl = x => ({pos:x.pos||0,complete:!!x.complete});
 const mapv = (o,f) => Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,f(v)]));
-const core = s => canon({ex:mapv(s.ex,nx),lessons:mapv(s.lessons,nl),badges:Object.keys(s.badges||{}).sort(),h:(s.history||[]).map(hKey),d:s.daysXp,xp:s.xp});
+const core = s => canon({ex:mapv(s.ex,nx),lessons:mapv(s.lessons,nl),badges:Object.keys(s.badges||{}).sort(),h:(s.history||[]).map(hKey),d:s.daysXp,xp:s.xp,t:s.track||''});
 function hKey(x){ return x.src==='chatgpt' ? 'gpt|'+x.id : x.ts+'|'+x.id; }
 function mergeState(a,b){
   if(!b||b.v!==1) return a;
@@ -1542,6 +1807,7 @@ function mergeState(a,b){
   const seen=new Set(), hist=[]; [...(a.history||[]),...(b.history||[])].forEach(x=>{ const k=hKey(x); if(seen.has(k)) return; seen.add(k); hist.push(x); });
   hist.sort((p,q)=>q.ts-p.ts); m.history=hist.slice(0,600);
   m.bestCombo=Math.max(a.bestCombo||0,b.bestCombo||0);
+  if((b.trackAt||0)>(a.trackAt||0)){ m.track=b.track; m.trackAt=b.trackAt; }
   m.xp=Object.values(m.ex).reduce((t,x)=>t+(x.xp||0),0)+30*Object.values(m.lessons).filter(l=>l.complete).length;
   return m;
 }
@@ -1563,15 +1829,17 @@ function cloudListen(){
     if(!snap.exists){ cloudPush(); return; }
     let remote; try{ remote=JSON.parse(snap.data().state); }catch(e){ return; }
     const merged=mergeState(S,remote);
-    if(core(merged)!==core(S)){ CLOUD.applying=true; S=merged; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} CLOUD.applying=false; checkBadges(); renderChips(); refreshViews(); }
+    const hadTrack=!!S.track;
+    if(core(merged)!==core(S)){ CLOUD.applying=true; S=merged; try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} CLOUD.applying=false; checkBadges(); renderChips(); refreshViews(); if(!hadTrack && S.track && $('#picker')){ closeTrackPicker(); toast('Trilha restaurada: '+track().name,'flag'); } }
+    CLOUD.firstSync&&CLOUD.firstSync(); CLOUD.firstSync=null;
     if(core(merged)!==core(remote)) cloudPushSoon(); else { CLOUD.last=Date.now(); setCloud('synced'); }
   }, e=>{ CLOUD.err=e.message; setCloud('error'); });
 }
 function authMsg(e){ const c=e&&e.code||''; if(c.includes('unauthorized-domain')) return 'Este endereço não está autorizado para login. Use '+SITE_URL; if(c.includes('network')) return 'Sem conexão com a internet. Tente de novo.'; if(c.includes('popup-closed')) return 'Login cancelado.'; return 'Não foi possível entrar: '+(e.message||c); }
 async function initCloud(){
-  if(location.protocol==='file:'){ setCloud('file'); refreshViews(); return; }
+  if(location.protocol==='file:'){ setCloud('file'); refreshViews(); CLOUD.firstSync&&CLOUD.firstSync(); return; }
   try{ for(const p of ['app','auth','firestore']) await loadScript(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-${p}-compat.js`); }
-  catch(e){ setCloud('unavailable'); refreshViews(); return; }
+  catch(e){ setCloud('unavailable'); refreshViews(); CLOUD.firstSync&&CLOUD.firstSync(); return; }
   try{
     firebase.initializeApp(FB_CONFIG);
     CLOUD.db=firebase.firestore();
@@ -1580,7 +1848,7 @@ async function initCloud(){
     firebase.auth().onAuthStateChanged(u=>{
       const was=CLOUD.user; CLOUD.user=u;
       if(u){ setCloud('syncing'); cloudListen(); if(!was) toast(`Conectado como ${u.displayName||u.email}`,'cloud'); }
-      else { cloudUnlisten(); setCloud('signed-out'); }
+      else { cloudUnlisten(); setCloud('signed-out'); CLOUD.firstSync&&CLOUD.firstSync(); CLOUD.firstSync=null; }
       renderChips(); refreshViews();
     });
   }catch(e){ CLOUD.err=e.message; setCloud('error'); }
@@ -1633,7 +1901,9 @@ window.__selftest=()=>{ const r=[]; Object.values(ALL_EX).forEach(e=>{ if(e.type
   const hv=(location.hash||'').slice(1); go(RENDER[hv]?hv:'trilha');
   $('#splash').classList.add('off'); setTimeout(()=>$('#splash').remove(),600);
   checkBadges(); save();
+  const synced=new Promise(r=>{ CLOUD.firstSync=r; });
   initCloud();
+  if(!S.track){ await Promise.race([synced, new Promise(r=>setTimeout(r,2500))]); if(!S.track) openTrackPicker(true); }
 })();
 </script>
 

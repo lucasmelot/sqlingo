@@ -1,16 +1,22 @@
 # SQLingo
 
-Intensivo de SQL (MySQL) em 7 dias, gamificado, para quem vai trabalhar com dados de Supply Chain.
+Aprenda SQL (MySQL) com trilhas gamificadas, voltadas para quem vai trabalhar com dados de Supply Chain.
 
 **Acesse:** https://lucasmelot.github.io/sqlingo/
 
+## Trilhas
+
+- **Intensivo de SQL** (7 etapas): o essencial para usar SQL no trabalho, de filtros a um projeto de indicadores (OTIF, lead time, cobertura, ruptura).
+- **Do básico ao avançado** (13 módulos): tudo do intensivo e mais primeiros passos, funções de janela avançadas, EXISTS e CTE recursiva, INSERT/UPDATE/DELETE, criação de tabelas, índices e um projeto avançado.
+
+As trilhas não têm prazo: cada etapa tem uma aula e uma lista de exercícios, e a barra de progresso mostra onde você está e qual é o próximo passo. Você escolhe a trilha ao abrir o site e pode trocar quando quiser no Perfil; o progresso das etapas em comum vale para as duas.
+
 ## O que tem
 
-- **Trilha de 7 dias**: de `SELECT` e filtros até um projeto de indicadores (OTIF, lead time, cobertura, ruptura).
-- **Exercícios**: 92 questões divididas pelos 7 dias, incluindo "encontre o erro" e interpretação de consultas.
 - **Correção automática**: a consulta roda num banco de dados real dentro do navegador (sql.js com dialeto MySQL emulado), e o professor mostra a nota, onde você errou, a consulta corrigida e a comparação de resultados.
+- **Dados sempre à vista**: cada exercício mostra a tabela usada, e um toque na coluna a insere no editor.
 - **Gamificação**: XP, sequência de dias, combos, níveis e conquistas.
-- **Progresso na nuvem**: login com Google e sincronização pelo Firebase Firestore, para continuar em qualquer aparelho.
+- **Progresso na nuvem**: login com Google e sincronização pelo Firebase Firestore, incluindo a trilha escolhida.
 
 ## Tecnologia
 
