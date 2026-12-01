@@ -7,7 +7,7 @@ Intensivo de SQL (MySQL) em 7 dias, gamificado, para quem vai trabalhar com dado
 ## O que tem
 
 - **Trilha de 7 dias**: de `SELECT` e filtros até um projeto de indicadores (OTIF, lead time, cobertura, ruptura).
-- **Exercícios**: mais de 90 questões por dia de estudo, incluindo "encontre o erro" e interpretação de consultas.
+- **Exercícios**: 92 questões divididas pelos 7 dias, incluindo "encontre o erro" e interpretação de consultas.
 - **Correção automática**: a consulta roda num banco de dados real dentro do navegador (sql.js com dialeto MySQL emulado), e o professor mostra a nota, onde você errou, a consulta corrigida e a comparação de resultados.
 - **Gamificação**: XP, sequência de dias, combos, níveis e conquistas.
 - **Progresso na nuvem**: login com Google e sincronização pelo Firebase Firestore, para continuar em qualquer aparelho.
