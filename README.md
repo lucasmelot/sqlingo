@@ -1,12 +1,12 @@
 # SQLingo
 
-Aprenda SQL (MySQL) com trilhas gamificadas, voltadas para quem vai trabalhar com dados de Supply Chain.
+Aprenda SQL (MySQL) com trilhas gamificadas, praticando com os dados de uma empresa fictícia (Aurora Indústria): produtos, fornecedores, pedidos de compra e consumo.
 
 **Acesse:** https://lucasmelot.github.io/sqlingo/
 
 ## Trilhas
 
-- **Intensivo de SQL** (7 etapas): o essencial para usar SQL no trabalho, de filtros a um projeto de indicadores (OTIF, lead time, cobertura, ruptura).
+- **Intensivo de SQL** (7 etapas): o essencial de SQL para o dia a dia, de filtros a um projeto prático com indicadores de compras e estoque (OTIF, lead time, cobertura, ruptura).
 - **Do básico ao avançado** (13 módulos): tudo do intensivo e mais primeiros passos, funções de janela avançadas, EXISTS e CTE recursiva, INSERT/UPDATE/DELETE, criação de tabelas, índices e um projeto avançado.
 
 As trilhas não têm prazo: cada etapa tem uma aula e uma lista de exercícios, e a barra de progresso mostra onde você está e qual é o próximo passo. Você escolhe a trilha ao abrir o site e pode trocar quando quiser no Perfil; o progresso das etapas em comum vale para as duas.
