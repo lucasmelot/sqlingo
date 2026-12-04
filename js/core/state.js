@@ -3,6 +3,8 @@
    ============================================================ */
 const KEY='sqlingo:v1';
 const ALL_EX = {}; Object.entries(EXS).forEach(([d,l])=>l.forEach((e,i)=>{e.day=+d;e.n=i+1;e.kind='ex';ALL_EX[e.id]=e;}));
+// Treino prático: banco extra por aula, fora do progresso da trilha
+Object.entries(PRACTICE).forEach(([d,l])=>l.forEach((e,i)=>{e.day=+d;e.n=i+1;e.kind='practice';ALL_EX[e.id]=e;}));
 Object.entries(LESSONS).forEach(([d,l])=>l.forEach((s,i)=>{ const e=s.t==='ex'?s.ex:s.t==='quiz'?(s.q_=Object.assign({},s,{t:s.name||'Teste rápido',type:'quiz'})):null; if(e){ e.day=+d; e.kind='lesson'; e.step=i; ALL_EX[e.id]=e; } }));
 const lessonTasks = d => LESSONS[d].map((s,i)=>[s,i]).filter(([s])=>s.t!=='teach');
 const dayStr = (t=Date.now()) => { const d=new Date(t); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
@@ -17,7 +19,7 @@ applyTheme();
 function streak(){ let n=0; let t=Date.now(); if(!S.daysXp[dayStr(t)]) t-=864e5; while(S.daysXp[dayStr(t)]){ n++; t-=864e5; } return n; }
 const LEVELS=['Estagiário de Dados','Assistente de Dados','Analista Júnior','Analista Pleno','Analista Sênior','Especialista SQL'];
 function level(){ const lv=Math.floor(S.xp/150); return {n:lv+1, name:LEVELS[Math.min(lv,LEVELS.length-1)], into:S.xp%150, need:150}; }
-function exStats(d){ const l=EXS[d]; const done=l.filter(e=>S.ex[e.id]&&S.ex[e.id].done).length; return {done,total:l.length}; }
+function exStats(d, bank){ const l=(bank||EXS)[d]||[]; const done=l.filter(e=>S.ex[e.id]&&S.ex[e.id].done).length; return {done,total:l.length}; }
 function lessonPct(d){ const t=lessonTasks(d); const done=t.filter(([s])=>{const id=s.t==='ex'?s.ex.id:s.id; return S.ex[id]&&S.ex[id].done;}).length; if(S.lessons[d]&&S.lessons[d].complete) return 100; const seen=S.lessons[d]?S.lessons[d].pos+1:0; return Math.round(((done/t.length)*0.7 + (seen/LESSONS[d].length)*0.3)*100); }
 function isLessonDone(d){ return !!(S.lessons[d]&&S.lessons[d].complete); }
 function addXp(n){ if(n<=0) return; S.xp+=n; const k=dayStr(); S.daysXp[k]=(S.daysXp[k]||0)+n; renderChips(true); }
