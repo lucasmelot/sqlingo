@@ -1,4 +1,4 @@
-/* Layout: app de coluna única (máx. 760px) com tab bar flutuante estilo iOS; trilha em zigue-zague; lições em tela cheia que sobem como sheet. Identidade: areia + mocha + rosa do portfólio. */
+/* Layout: coluna única no celular e telas largas aproveitadas no desktop (ver o fim do arquivo), com tab bar flutuante estilo iOS; trilha em zigue-zague; lições em tela cheia que sobem como sheet. Identidade: areia + mocha + rosa do portfólio. */
 :root{
   --areia:#F0E5DB; --areia-2:#E6D8CA; --mocha:#474329; --mocha-2:#5A5536; --mocha-suave:#6B6648; --rosa:#FC75B4; --tinta:#2A2818;
   --bg:#F0E5DB; --surface:#F8F1EA; --surface-2:#E6D8CA; --fg:#2A2818; --fg-2:#6B6648; --line:rgba(71,67,41,.16);
@@ -523,3 +523,60 @@ textarea.plain{width:100%;min-height:90px;padding:12px;border-radius:12px;border
   .stat b{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ============================================================
+   Desktop amplo · bolhas de aula/exercícios · Treino prático
+   ============================================================ */
+/* Bolhas separadas: aula (número) e exercícios (alvo) */
+.path{gap:18px}
+.node-kind{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-2);margin-bottom:2px}
+.node-label.left .node-kind{justify-content:flex-end}
+.node.exnode{width:70px;height:70px}
+.node.exnode .prog{-webkit-mask:radial-gradient(circle,transparent 30px,#000 31px);mask:radial-gradient(circle,transparent 30px,#000 31px)}
+.node.exnode .disc{inset:7px;background:var(--surface-2)}
+.node.exnode .num{display:grid;place-items:center;color:var(--fg-2)}
+.node.exnode.met .disc{box-shadow:inset 0 0 0 2px var(--ok),0 5px 0 var(--surface-2)}
+.node.exnode.met .num{color:var(--ok)}
+.node.exnode.done .disc{background:var(--brand)}
+.node.exnode.done .num{color:var(--on-brand)}
+.node.exnode.cur .disc{background:var(--accent)}
+.node.exnode.cur .num{color:var(--on-accent)}
+.node.exnode .chk{right:-2px;bottom:0}
+
+/* Exercícios: trilha × treino prático */
+.mode-seg button{flex:1 1 0}
+.mode-note{font-size:13px;margin:10px 2px 0}
+.ex-layout{margin-top:14px}
+.seg-cnt{display:none}
+.lv-count{flex-wrap:wrap}
+
+/* Telas largas: aproveita o espaço horizontal */
+@media (min-width:1100px){
+  .top .wrap, main .view.wrap{max-width:1320px;padding-left:32px;padding-right:32px}
+  .wrap.wide{max-width:1720px;padding-left:32px;padding-right:32px}
+  .ex-cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+  .ex-right .ed-ta{min-height:240px}
+
+  /* Trilha em duas colunas: painel à esquerda, mapa à direita */
+  .trail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"side map" "howto map";grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
+  .trail-side{grid-area:side}
+  .trail-howto{grid-area:howto}
+  .trail-map{grid-area:map;border-left:1px solid var(--line);padding-left:40px}
+  .trail-map .sec{padding-top:18px}
+
+  /* Lista de aulas vertical à esquerda e exercícios em duas colunas */
+  .ex-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+  .ex-layout .day-seg{flex-direction:column;gap:2px;position:sticky;top:76px;overflow:visible}
+  .ex-layout .day-seg button{flex:none;display:flex;align-items:center;gap:6px;text-align:left;padding:10px 12px;white-space:normal}
+  .seg-cnt{display:inline;margin-left:auto;font-size:12px;font-weight:600;color:var(--fg-2)}
+  .ex-main .dayhead{margin-top:0}
+  .ex-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-list .cell{box-shadow:inset -1px -1px 0 var(--line)}
+  .ex-list .cell+.cell::before{display:none}
+
+  #v-historico>.sec, #v-perfil>.sec{max-width:1000px;margin-inline:auto}
+}
+@media (min-width:1600px){
+  .top .wrap, main .view.wrap{max-width:1480px}
+  .ex-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

@@ -46,7 +46,7 @@ function celebrate(day, first){
   c.innerHTML=`<div class="in"><div class="script">muito bem</div><h2>Aula<br>concluída</h2><p style="opacity:.8">${esc(modLabel(day))} · ${esc(d.title)}</p><div class="xp"><div><b>${first?'+30':'✓'}</b><span>${first?'XP bônus':'revisado'}</span></div><div><b>${tp.pct}%</b><span>da trilha</span></div><div><b>${s2.done}/${s2.total}</b><span>exercícios</span></div></div><p style="opacity:.75;font-size:14px">Agora faça pelo menos ${Math.ceil(s2.total/2)} exercícios desta ${T.unit.toLowerCase()} para fixar.</p><div class="stack gap8" style="width:100%;margin-top:4px"><button class="btn btn-primary btn-block" type="button" data-c="ex">Treinar os exercícios</button>${nxt?`<button class="btn btn-block" type="button" data-c="next" style="background:rgba(240,229,219,.12);color:var(--on-brand)">Pular para ${esc(modLabel(nxt))}: ${esc(MODS[nxt].title)}</button>`:''}<button class="btn btn-block" type="button" data-c="close" style="color:var(--on-brand);opacity:.8">Voltar à trilha</button></div></div>`;
   c.classList.add('on'); confetti(80);
   const off=()=>c.classList.remove('on');
-  $('[data-c=ex]',c).onclick=()=>{ off(); closeLesson(); EX_DAY=day; go('exercicios'); };
+  $('[data-c=ex]',c).onclick=()=>{ off(); closeLesson(); EX_DAY=day; EX_MODE='trilha'; go('exercicios'); };
   const nb=$('[data-c=next]',c); if(nb) nb.onclick=()=>{ off(); openLesson(nxt,0); };
   $('[data-c=close]',c).onclick=()=>{ off(); closeLesson(); go('trilha'); };
 }

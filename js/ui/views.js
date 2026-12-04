@@ -19,59 +19,73 @@ function currentDay(){ const n=nextStep(); return n?n.day:track().mods[track().m
 function greeting(){ const hr=new Date().getHours(); return hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite'; }
 function segBar(T){ const cur=currentDay();
   return `<div class="tsegs">${T.mods.map(m=>{ const p=modProgress(m); return `<span class="tseg${m===cur?' cur':''}${p.pct===100?' full':''}" title="${esc(modLabel(m)+': '+MODS[m].title)} · ${p.pct}%"><i style="width:${p.pct}%"></i></span>`; }).join('')}</div>`; }
+/* Trilha: cada etapa vira duas bolhas — a aula (100% ao concluir) e, logo depois, os exercícios */
+function exGoal(m){ const s=exStats(m); return {done:s.done,total:s.total,need:Math.ceil(s.total/2),pct:s.total?Math.round(s.done/s.total*100):0}; }
 function renderTrilha(){
   const v=$('#v-trilha'); const T=track(); const goal=50, today=S.daysXp[dayStr()]||0, pct=Math.min(100,Math.round(today/goal*100));
   const nx=nextStep(), cur=currentDay(), tp=trackProgress(), pos=modPos(cur);
-  const node=(m,i)=>{ const p=modProgress(m), done=isLessonDone(m)&&exStats(m).done>=Math.ceil(exStats(m).total/2), isCur=m===cur&&!!nx; const x=Math.round(Math.sin(i*1.05)*70); const left=x>20;
-    return `<div class="node-row" style="--x:${x}"><button class="node ${done?'done':''} ${isCur?'cur':''}" type="button" data-day="${m}" aria-label="${esc(modLabel(m)+': '+MODS[m].title)}" style="--p:${done?0:p.pct}"><span class="prog"></span><span class="disc"><span class="num">${modPos(m)}</span></span>${done?`<span class="chk">${IC.check}</span>`:''}</button><div class="node-label ${left?'left':''}">${isCur?'<span class="tag-now">Você está aqui</span>':''}<b>${MODS[m].title}</b><span>${p.done}/${p.total} atividades · ${p.pct}%</span></div></div>`; };
   let idx=0;
-  const path = T.groups ? T.groups.map(([g,ms])=>{ const gd=ms.reduce((a,m)=>a+modProgress(m).done,0), gt=ms.reduce((a,m)=>a+modProgress(m).total,0); return `<div class="pgroup"><span class="pill${gd===gt?' l1':''}">${g}</span><span class="muted">${Math.round(gd/gt*100)}%</span></div>`+ms.map(m=>node(m,idx++)).join(''); }).join('') : T.mods.map(m=>node(m,idx++)).join('');
-  v.innerHTML=`
+  const zig=i=>Math.round(Math.sin(i*0.9)*70);
+  const lessonNode=m=>{ const i=idx++, x=zig(i), done=isLessonDone(m), p=done?100:lessonPct(m), isCur=!!nx&&nx.day===m&&nx.type==='lesson';
+    return `<div class="node-row" style="--x:${x}"><button class="node ${done?'done':''} ${isCur?'cur':''}" type="button" data-kind="lesson" data-day="${m}" aria-label="${esc('Aula '+modPos(m)+': '+MODS[m].title)}" style="--p:${done?0:p}"><span class="prog"></span><span class="disc"><span class="num">${modPos(m)}</span></span>${done?`<span class="chk">${IC.check}</span>`:''}</button><div class="node-label ${x>20?'left':''}">${isCur?'<span class="tag-now">Você está aqui</span>':''}<small class="node-kind">${IC.book.replace('<svg','<svg width="13" height="13"')} Aula</small><b>${esc(MODS[m].title)}</b><span>${done?'Concluída · 100%':p+'%'}</span></div></div>`; };
+  const exNode=m=>{ const i=idx++, x=zig(i), g=exGoal(m), full=g.done===g.total, met=g.done>=g.need, isCur=!!nx&&nx.day===m&&nx.type==='ex';
+    return `<div class="node-row" style="--x:${x}"><button class="node exnode ${full?'done':''} ${met&&!full?'met':''} ${isCur?'cur':''}" type="button" data-kind="ex" data-day="${m}" aria-label="${esc('Exercícios '+modPos(m)+': '+MODS[m].title)}" style="--p:${full?0:g.pct}"><span class="prog"></span><span class="disc"><span class="num">${IC.target.replace('<svg','<svg width="24" height="24"')}</span></span>${full?`<span class="chk">${IC.check}</span>`:''}</button><div class="node-label ${x>20?'left':''}">${isCur?'<span class="tag-now">Você está aqui</span>':''}<small class="node-kind">${IC.target.replace('<svg','<svg width="13" height="13"')} Exercícios ${modPos(m)}</small><b>${g.done}/${g.total} feitos · ${g.pct}%</b><span>${full?'Todos concluídos':met?'Meta atingida, pode avançar':'Meta: '+g.need+' para avançar'}</span></div></div>`; };
+  const mod=m=>lessonNode(m)+exNode(m);
+  const path = T.groups ? T.groups.map(([g,ms])=>{ const gd=ms.reduce((a,m)=>a+modProgress(m).done,0), gt=ms.reduce((a,m)=>a+modProgress(m).total,0); return `<div class="pgroup"><span class="pill${gd===gt?' l1':''}">${g}</span><span class="muted">${Math.round(gd/gt*100)}%</span></div>`+ms.map(mod).join(''); }).join('') : T.mods.map(mod).join('');
+  v.innerHTML=`<div class="trail-layout"><div class="trail-side">
   <div class="hero"><div><button class="eyebrow tswitch" type="button" data-switch>${greeting()} · ${esc(T.name)} <span>Trocar</span></button><h1>${esc(T.headline)}${firstName()?`, <span class="script">${esc(firstName())}</span>`:''}</h1><p>${esc(T.lead)}</p></div>
   <div class="ring" style="--p:${pct}" title="Meta diária de XP"><div><b>${today}</b><span>de ${goal} XP<br>hoje</span></div></div></div>
   ${CLOUD.status==='signed-out'&&!(S.ui&&S.ui.cloudHide)?`<div class="card cloud-banner"><span class="dp-ic">${IC.cloud}</span><div style="flex:1;min-width:0"><b>Salve seu progresso na nuvem</b><span>Entre com Google para continuar no celular ou em outro PC sem perder nada.</span></div><button class="btn btn-dark btn-sm" type="button" data-cloud-in>Entrar</button><button class="iconbtn" type="button" data-cloud-hide aria-label="Dispensar">${IC.x}</button></div>`:''}
   <div class="card tprog">
     <div class="tp-top"><div class="tp-pct"><b>${tp.pct}%</b><span>da trilha</span></div><div class="tp-txt"><b>${nx?`${T.unit} ${pos} de ${T.mods.length}: ${esc(MODS[cur].title)}`:'Trilha concluída'}</b><span>${tp.done} de ${tp.total} atividades concluídas</span></div></div>
     ${segBar(T)}
-    <p class="tp-rule">${IC.flag}<span>Para avançar: conclua a aula e pelo menos metade dos exercícios de cada ${T.unit.toLowerCase()}. Você pode pular para qualquer ${T.unit.toLowerCase()} quando quiser.</span></p>
+    <p class="tp-rule">${IC.flag}<span>Cada ${T.unit.toLowerCase()} tem duas bolhas: a <b>aula</b> e os <b>exercícios</b>. Para avançar, conclua a aula e pelo menos metade dos exercícios. Você pode pular para qualquer bolha quando quiser.</span></p>
   </div>
-  ${nx?`<button class="resume" type="button" id="resumeBtn"><span class="ico">${IC.play}</span><span style="min-width:0"><small>Próximo passo · ${esc(nx.kicker)}</small><strong>${esc(nx.label)}</strong><span style="opacity:.75;font-size:13px">${esc(nx.sub)}</span></span><span class="go">${IC.next.replace('<svg','<svg width="22" height="22"')}</span></button>`:`<div class="card" style="margin-top:8px;padding:16px"><b>Você concluiu toda a trilha.</b> <span class="muted">Que tal experimentar a outra trilha no Perfil?</span></div>`}
-  <div class="sec"><div class="sec-title"><h2>Mapa da trilha</h2><span class="muted" style="font-size:13px">${T.mods.length} ${T.unit.toLowerCase()}s · toque para abrir</span></div>
-  <div class="path">${path}</div></div>
-  <div class="sec"><div class="sec-title"><h2>Como funciona</h2></div>
-   <div class="howto">${[['1','Aula','Explicação curta, exemplos que você executa e desafios guiados.'],['2','Exercícios','Treino com correção automática: nota, onde errou e consulta corrigida.'],['3','Avançar','Com a aula feita e metade dos exercícios, siga para a próxima '+T.unit.toLowerCase()+'.']].map(([n,a,b])=>`<div class="card"><span class="hn">${n}</span><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+  ${nx?`<button class="resume" type="button" id="resumeBtn"><span class="ico">${IC.play}</span><span style="min-width:0"><small>Próximo passo · ${esc(nx.kicker)}</small><strong>${esc(nx.label)}</strong><span style="opacity:.75;font-size:13px">${esc(nx.sub)}</span></span><span class="go">${IC.next.replace('<svg','<svg width="22" height="22"')}</span></button>`:`<div class="card" style="margin-top:8px;padding:16px"><b>Você concluiu toda a trilha.</b> <span class="muted">Continue praticando no Treino prático, na aba Exercícios.</span></div>`}
+  </div>
+  <div class="trail-map"><div class="sec"><div class="sec-title"><h2>Mapa da trilha</h2><span class="muted" style="font-size:13px">${T.mods.length} ${T.unit.toLowerCase()}s · aula + exercícios</span></div>
+  <div class="path">${path}</div></div></div>
+  <div class="sec trail-howto"><div class="sec-title"><h2>Como funciona</h2></div>
+   <div class="howto">${[['1','Aula','Explicação curta, exemplos que você executa e desafios guiados.'],['2','Exercícios','Treino com correção automática: nota, onde errou e consulta corrigida.'],['3','Treino prático','Muitos exercícios extras por aula, fora da trilha, para fixar de vez.']].map(([n,a,b])=>`<div class="card"><span class="hn">${n}</span><b>${a}</b><span>${b}</span></div>`).join('')}</div>
    <div class="card" style="margin-top:10px;padding:16px;display:grid;gap:10px"><div class="eyebrow">Ao concluir esta trilha você vai</div><ul class="goals" style="font-size:14.5px">${T.goals.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-  </div>`;
+  </div></div>`;
   $('[data-switch]',v).onclick=()=>openTrackPicker();
   const ci=$('[data-cloud-in]',v); if(ci) ci.onclick=cloudSignIn;
   const ch=$('[data-cloud-hide]',v); if(ch) ch.onclick=()=>{ S.ui=S.ui||{}; S.ui.cloudHide=true; save(); renderTrilha(); };
   const rb=$('#resumeBtn',v); if(rb) rb.onclick=()=> nx.type==='lesson'?openLesson(nx.day):openExercise(nx.id);
-  $$('.node',v).forEach(b=>b.onclick=()=>openDaySheet(+b.dataset.day));
+  $$('.node',v).forEach(b=>b.onclick=()=>{ const m=+b.dataset.day; if(b.dataset.kind==='lesson') openLesson(m); else { EX_DAY=m; EX_MODE='trilha'; go('exercicios'); } });
 }
-function openDaySheet(n){ const d=MODS[n], p=lessonPct(n), s=exStats(n), done=isLessonDone(n), T=track(), need=Math.ceil(s.total/2);
-  openSheet(`<div><div class="eyebrow">${modLabel(n)} de ${T.mods.length}</div><h3>${d.title}</h3></div><p class="muted" style="font-size:14px">${d.topics}</p>
-   <div class="card" style="padding:14px;display:grid;gap:12px"><div class="stack gap4"><div class="row" style="justify-content:space-between;font-size:13px"><span>1 · Aula</span><b>${done?'Concluída':p+'%'}</b></div><div class="bar"><i style="width:${done?100:p}%"></i></div></div><div class="stack gap4"><div class="row" style="justify-content:space-between;font-size:13px"><span>2 · Exercícios <span class="muted">(meta: ${need})</span></span><b>${s.done}/${s.total}</b></div><div class="bar dark"><i style="width:${s.done/s.total*100}%"></i></div></div></div>
-   <button class="btn btn-primary btn-block" type="button" data-go="lesson">${done?'Revisar aula':S.lessons[n]?'Continuar aula':'Começar aula'}</button>
-   <button class="btn btn-ghost btn-block" type="button" data-go="ex">Exercícios desta ${T.unit.toLowerCase()}</button>`, (sh,close)=>{
-     $('[data-go=lesson]',sh).onclick=()=>{close();setTimeout(()=>openLesson(n),200);};
-     $('[data-go=ex]',sh).onclick=()=>{close();EX_DAY=n;go('exercicios');}; }); }
 
+/* Exercícios: lista da trilha + Treino prático (banco extra por aula) */
+let EX_MODE='trilha';
 function renderExercicios(){
   const T=track(); if(!EX_DAY||!T.mods.includes(EX_DAY)) EX_DAY=currentDay();
-  const v=$('#v-exercicios'); const d=MODS[EX_DAY], s=exStats(EX_DAY), all=T.mods.flatMap(m=>EXS[m]);
-  const tried=EXS[EX_DAY].filter(e=>S.ex[e.id]&&S.ex[e.id].attempts), best=tried.reduce((a,e)=>a+(S.ex[e.id].best||0),0);
-  v.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="sec-title"><h2>Exercícios</h2><span class="muted" style="font-size:13px">${all.filter(e=>S.ex[e.id]&&S.ex[e.id].done).length}/${all.length} na trilha</span></div>
-  <div class="seg" id="daySeg"><span class="ind"></span>${T.mods.map(m=>{ const st=exStats(m); return `<button type="button" data-d="${m}" class="${m===EX_DAY?'on':''}"><span class="segn">${modPos(m)}</span> ${esc(MODS[m].short)}${st.done===st.total?' ✓':''}</button>`; }).join('')}</div>
-  <div class="card dayhead"><div class="eyebrow">${modLabel(EX_DAY)} · ${d.topics}</div><h2>${d.title}</h2><div class="row gap12"><div class="bar" style="flex:1"><i style="width:${s.done/s.total*100}%"></i></div><b style="font-size:13px;font-variant-numeric:tabular-nums">${s.done}/${s.total}</b></div>
+  const practice=EX_MODE==='treino', bank=practice?PRACTICE:EXS;
+  const v=$('#v-exercicios'); const d=MODS[EX_DAY], list=bank[EX_DAY]||[], s=exStats(EX_DAY,bank), all=T.mods.flatMap(m=>bank[m]||[]);
+  const doneAll=all.filter(e=>S.ex[e.id]&&S.ex[e.id].done).length;
+  const tried=list.filter(e=>S.ex[e.id]&&S.ex[e.id].attempts), best=tried.reduce((a,e)=>a+(S.ex[e.id].best||0),0);
+  const lv=[1,2,3].map(n=>list.filter(e=>(e.lvl||1)===n).length);
+  v.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="sec-title"><h2>Exercícios</h2><span class="muted" style="font-size:13px">${doneAll}/${all.length} ${practice?'no treino prático':'na trilha'}</span></div>
+  <div class="seg mode-seg" id="modeSeg"><span class="ind"></span><button type="button" data-m="trilha" class="${practice?'':'on'}">Da trilha</button><button type="button" data-m="treino" class="${practice?'on':''}">Treino prático <span class="segn">${T.mods.reduce((a,m)=>a+(PRACTICE[m]||[]).length,0)}</span></button></div>
+  ${practice?`<p class="muted mode-note">Exercícios extras, diferentes dos da trilha, separados por aula. Não contam para o progresso da trilha, só para o seu XP e domínio.</p>`:''}
+  <div class="ex-layout"><div class="seg day-seg" id="daySeg"><span class="ind"></span>${T.mods.map(m=>{ const st=exStats(m,bank); return `<button type="button" data-d="${m}" class="${m===EX_DAY?'on':''}"><span class="segn">${modPos(m)}</span> ${esc(MODS[m].short)}${st.total&&st.done===st.total?' ✓':''}<small class="seg-cnt">${st.done}/${st.total}</small></button>`; }).join('')}</div>
+  <div class="ex-main"><div class="card dayhead"><div class="eyebrow">${practice?'Treino prático · ':''}${modLabel(EX_DAY)} · ${d.topics}</div><h2>${d.title}</h2><div class="row gap12"><div class="bar" style="flex:1"><i style="width:${s.total?s.done/s.total*100:0}%"></i></div><b style="font-size:13px;font-variant-numeric:tabular-nums">${s.done}/${s.total}</b></div>
+  ${practice?`<div class="row gap8 lv-count">${lv.map((c,i)=>c?`<span class="pill l${i+1}">${c} ${LV[i+1].toLowerCase()}${c>1&&i===0?'s':''}</span>`:'').join('')}</div>`:''}
   <div class="row gap8" style="flex-wrap:wrap"><button class="btn btn-primary btn-sm" type="button" id="nextPend">${s.done===s.total?'Refazer o primeiro':'Próximo pendente'}</button><button class="btn btn-ghost btn-sm" type="button" id="openLes">${isLessonDone(EX_DAY)?'Revisar aula':'Ir para a aula'}</button><span class="muted" style="font-size:12.5px;margin-left:auto">Média ${tried.length?(best/tried.length).toFixed(1):'–'}</span></div></div>
-  <div class="list">${EXS[EX_DAY].map(e=>{ const st=S.ex[e.id]; const cls=st&&st.done?'done':st&&st.attempts?'part':''; return `<button class="cell ${cls}" type="button" data-id="${e.id}"><span class="n">${st&&st.done?IC.check.replace('<svg','<svg width="16" height="16"'):e.n}</span><span class="tx"><b>${esc(e.t)}</b><span>${LV[e.lvl]}${e.type==='fix'?' · Encontre o erro':e.type==='quiz'?' · Teste':''}${st&&st.attempts?` · ${st.attempts} tentativa${st.attempts>1?'s':''}`:''}</span></span>${st&&st.attempts?`<span class="sc" style="color:${st.done?'var(--ok)':'var(--warn)'}">${st.best}/10</span>`:''}<span class="chev">${IC.next.replace('<svg','<svg width="18" height="18"')}</span></button>`; }).join('')}</div></div>`;
+  <div class="list ex-list">${list.map(e=>{ const st=S.ex[e.id]; const cls=st&&st.done?'done':st&&st.attempts?'part':''; return `<button class="cell ${cls}" type="button" data-id="${e.id}"><span class="n">${st&&st.done?IC.check.replace('<svg','<svg width="16" height="16"'):e.n}</span><span class="tx"><b>${esc(e.t)}</b><span>${LV[e.lvl||1]}${e.type==='fix'?' · Encontre o erro':e.type==='quiz'?' · Teste':''}${st&&st.attempts?` · ${st.attempts} tentativa${st.attempts>1?'s':''}`:''}</span></span>${st&&st.attempts?`<span class="sc" style="color:${st.done?'var(--ok)':'var(--warn)'}">${st.best}/10</span>`:''}<span class="chev">${IC.next.replace('<svg','<svg width="18" height="18"')}</span></button>`; }).join('')||'<div class="muted" style="padding:16px">Nenhum exercício nesta aula ainda.</div>'}</div></div></div></div>`;
+  const ms=$('#modeSeg',v); placeInd(ms);
+  $$('button',ms).forEach(b=>b.onclick=()=>{ if(EX_MODE===b.dataset.m) return; EX_MODE=b.dataset.m; $$('button',ms).forEach(x=>x.classList.toggle('on',x===b)); placeInd(ms); setTimeout(renderExercicios,180); });
   const seg=$('#daySeg',v); placeInd(seg);
   $$('button',seg).forEach(b=>b.onclick=()=>{ EX_DAY=+b.dataset.d; $$('button',seg).forEach(x=>x.classList.toggle('on',x===b)); placeInd(seg); setTimeout(renderExercicios,180); });
   $$('.cell',v).forEach(c=>c.onclick=()=>openExercise(c.dataset.id));
-  $('#nextPend',v).onclick=()=>{ const e=pendEx(EX_DAY)||EXS[EX_DAY][0]; openExercise(e.id); };
+  $('#nextPend',v).onclick=()=>{ if(!list.length) return; const e=list.find(x=>!(S.ex[x.id]&&S.ex[x.id].done))||list[0]; openExercise(e.id); };
   $('#openLes',v).onclick=()=>openLesson(EX_DAY);
 }
-function placeInd(seg){ const on=$('button.on',seg), ind=$('.ind',seg); if(!on) return; ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft}px)`; if(seg.scrollWidth>seg.clientWidth) seg.scrollTo({left:on.offsetLeft-seg.clientWidth/2+on.offsetWidth/2,behavior:'smooth'}); }
+function placeInd(seg){ const on=$('button.on',seg), ind=$('.ind',seg); if(!on||!ind) return;
+  if(getComputedStyle(seg).flexDirection==='column'){ // lista vertical (desktop): o indicador acompanha a altura do botão
+    Object.assign(ind.style,{top:'0',bottom:'auto',width:on.offsetWidth+'px',height:on.offsetHeight+'px',transform:`translate(${on.offsetLeft}px,${on.offsetTop}px)`}); return; }
+  Object.assign(ind.style,{top:'',bottom:'',height:'',width:on.offsetWidth+'px',transform:`translateX(${on.offsetLeft}px)`});
+  if(seg.scrollWidth>seg.clientWidth) seg.scrollTo({left:on.offsetLeft-seg.clientWidth/2+on.offsetWidth/2,behavior:'smooth'}); }
 
 /* Seletor de trilha */
 function openTrackPicker(first){
@@ -109,7 +123,7 @@ function renderHistorico(){
   v.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="sec-title"><h2>Histórico</h2></div>
   <div class="stats"><div class="stat"><b>${n}</b><span>tentativas</span></div><div class="stat"><b>${n?Math.round(okc/n*100):0}%</b><span>acerto</span></div><div class="stat"><b>${avg.toFixed(1)}</b><span>nota média</span></div></div>
   <div class="seg" id="hSeg" style="margin-top:14px"><span class="ind"></span><button type="button" data-f="all" class="${H_FILTER==='all'?'on':''}">Tudo</button><button type="button" data-f="ok" class="${H_FILTER==='ok'?'on':''}">Acertos</button><button type="button" data-f="err" class="${H_FILTER==='err'?'on':''}">Para revisar</button></div>
-  ${Object.keys(groups).length?Object.entries(groups).map(([k,items])=>`<div class="hgroup"><div class="eyebrow">${label(k)}</div>${items.map((x,i)=>{ const c=x.score>=9?'good':x.score>=6?'mid':'bad'; const t=new Date(x.ts); return `<div class="hitem" data-i="${S.history.indexOf(x)}"><button type="button"><span class="score ${c}">${Number.isInteger(x.score)?x.score:x.score.toFixed(1)}</span><span class="tx"><b>${esc(x.title)}</b><span>${x.kind==='lesson'?'Aula':'Exercícios'} · ${esc(MODS[x.day].short)} · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}${x.src==='chatgpt'?'<span class="src">Importado</span>':''}</span></span><span class="chev" style="opacity:.5">${IC.next.replace('<svg','<svg width="16" height="16"')}</span></button><div class="body"><div><div class="in">${codeBlock(x.sql)}${x.note?`<div class="item ${c==='good'?'ok':c==='mid'?'tip':'err'}"><div>${esc(x.note)}</div></div>`:''}<button class="btn btn-ghost btn-sm" type="button" data-open="${x.id}" style="justify-self:start">Abrir exercício</button></div></div></div></div>`; }).join('')}</div>`).join(''):`<div class="card" style="margin-top:16px;padding:24px;text-align:center" class="muted">Nada por aqui ainda. Resolva um exercício e ele aparece no histórico.</div>`}</div>`;
+  ${Object.keys(groups).length?Object.entries(groups).map(([k,items])=>`<div class="hgroup"><div class="eyebrow">${label(k)}</div>${items.map((x,i)=>{ const c=x.score>=9?'good':x.score>=6?'mid':'bad'; const t=new Date(x.ts); return `<div class="hitem" data-i="${S.history.indexOf(x)}"><button type="button"><span class="score ${c}">${Number.isInteger(x.score)?x.score:x.score.toFixed(1)}</span><span class="tx"><b>${esc(x.title)}</b><span>${x.kind==='lesson'?'Aula':x.kind==='practice'?'Treino prático':'Exercícios'} · ${esc(MODS[x.day].short)} · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}${x.src==='chatgpt'?'<span class="src">Importado</span>':''}</span></span><span class="chev" style="opacity:.5">${IC.next.replace('<svg','<svg width="16" height="16"')}</span></button><div class="body"><div><div class="in">${codeBlock(x.sql)}${x.note?`<div class="item ${c==='good'?'ok':c==='mid'?'tip':'err'}"><div>${esc(x.note)}</div></div>`:''}<button class="btn btn-ghost btn-sm" type="button" data-open="${x.id}" style="justify-self:start">Abrir exercício</button></div></div></div></div>`; }).join('')}</div>`).join(''):`<div class="card" style="margin-top:16px;padding:24px;text-align:center" class="muted">Nada por aqui ainda. Resolva um exercício e ele aparece no histórico.</div>`}</div>`;
   const seg=$('#hSeg',v); placeInd(seg); $$('button',seg).forEach(b=>b.onclick=()=>{ H_FILTER=b.dataset.f; $$('button',seg).forEach(x=>x.classList.toggle('on',x===b)); placeInd(seg); setTimeout(renderHistorico,160); });
   $$('.hitem>button',v).forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
   $$('[data-open]',v).forEach(b=>b.onclick=()=>{ const e=ALL_EX[b.dataset.open]; if(e.kind==='lesson') openLesson(e.day,e.step); else openExercise(e.id); });
@@ -153,16 +167,17 @@ function go(v, keepScroll){
 $$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
 window.addEventListener('hashchange',()=>{ const v=(location.hash||'').slice(1); if(SQL && RENDER[v] && v!==VIEW) go(v); });
 window.addEventListener('scroll',()=>$('#top').classList.toggle('scrolled',scrollY>4),{passive:true});
-window.addEventListener('resize',()=>{ const on=$('.tab.on'); if(on){ const ind=$('#tabInd'); ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft-6}px)`; } });
+window.addEventListener('resize',()=>{ const on=$('.tab.on'); if(on){ const ind=$('#tabInd'); ind.style.width=on.offsetWidth+'px'; ind.style.transform=`translateX(${on.offsetLeft-6}px)`; } $$('.view.on .seg').forEach(placeInd); });
 
 /* Exercício em tela "push" */
 function openExercise(id){
   const ex=ALL_EX[id]; if(ex.kind==='lesson') return openLesson(ex.day, ex.step);
-  const p=$('#push'); const list=EXS[ex.day]; const i=list.indexOf(ex);
-  p.innerHTML=`<div class="navbar"><div class="wrap wide"><button class="back" type="button" data-back>${IC.back}Exercícios</button><div class="ttl">${esc(modLabel(ex.day))} · ${ex.n} de ${list.length}</div><button class="iconbtn" type="button" data-prev aria-label="Anterior" ${i===0?'disabled style="opacity:.35"':''}>${IC.back}</button><button class="iconbtn" type="button" data-next aria-label="Próximo" ${i===list.length-1?'disabled style="opacity:.35"':''}>${IC.next}</button></div></div><div class="wrap wide"><div class="ex" id="pushEx"></div><div id="pushNext"></div></div>`;
+  const practice=ex.kind==='practice', pre=practice?'Treino · ':'';
+  const p=$('#push'); const list=(practice?PRACTICE:EXS)[ex.day]; const i=list.indexOf(ex);
+  p.innerHTML=`<div class="navbar"><div class="wrap wide"><button class="back" type="button" data-back>${IC.back}${practice?'Treino prático':'Exercícios'}</button><div class="ttl">${pre}${esc(modLabel(ex.day))} · ${ex.n} de ${list.length}</div><button class="iconbtn" type="button" data-prev aria-label="Anterior" ${i===0?'disabled style="opacity:.35"':''}>${IC.back}</button><button class="iconbtn" type="button" data-next aria-label="Próximo" ${i===list.length-1?'disabled style="opacity:.35"':''}>${IC.next}</button></div></div><div class="wrap wide"><div class="ex" id="pushEx"></div><div id="pushNext"></div></div>`;
   const host=$('#pushEx',p);
   const showNext=()=>{ const nb=$('#pushNext',p); if(i<list.length-1) nb.innerHTML=`<button class="btn btn-primary btn-block" type="button" style="margin-bottom:24px">Próximo exercício ${IC.next.replace('<svg','<svg width="18" height="18"')}</button>`, $('button',nb).onclick=()=>openExercise(list[i+1].id); else nb.innerHTML=`<button class="btn btn-dark btn-block" type="button" style="margin-bottom:24px">Voltar para a lista</button>`, $('button',nb).onclick=closePush; };
-  renderExercise(host, ex, {badge:`<span class="pill">${esc(modLabel(ex.day))} · Ex. ${ex.n}</span>`, onDone:showNext});
+  renderExercise(host, ex, {badge:`<span class="pill">${pre}${esc(modLabel(ex.day))} · Ex. ${ex.n}</span>`, onDone:showNext});
   if(S.ex[ex.id]&&S.ex[ex.id].done) showNext();
   $('[data-back]',p).onclick=closePush;
   const pv=$('[data-prev]',p), nv=$('[data-next]',p); if(i>0) pv.onclick=()=>openExercise(list[i-1].id); if(i<list.length-1) nv.onclick=()=>openExercise(list[i+1].id);
