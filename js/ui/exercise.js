@@ -34,8 +34,8 @@ function renderExercise(host, ex, opt={}){
   const cols=h('<div class="ex-cols"><div class="ex-left"></div><div class="ex-right"></div></div>'); host.appendChild(cols);
   const colL=$('.ex-left',cols), colR=$('.ex-right',cols);
   if(ex.type==='quiz') return renderQuiz(colL, colR, ex, opt);
-  const reqs = (ex.req||[]).filter(r=>!/[\\(]/.test(r)).map(r=>r.split('|')[0]);
-  const prompt=h(`<div class="card prompt"><div class="eyebrow">Pedido do gestor</div><div>${ex.p}</div>${reqs.length?`<div class="reqs">Use: ${reqs.map(r=>`<code>${esc(r)}</code>`).join(' ')}</div>`:''}</div>`);
+  // Sem lista de comandos a usar: o pedido descreve o resultado e a pessoa decide como chegar nele.
+  const prompt=h(`<div class="card prompt"><div class="eyebrow">Pedido do gestor</div><div>${ex.p}</div></div>`);
   colL.appendChild(prompt);
   let ed=null;
   const dp=dataPanel(tablesIn(ex.sol), c=>ed&&ed.insCol(c)); if(dp) colL.appendChild(dp);
@@ -87,7 +87,7 @@ function renderFeedback(ex, sql, g, gained){
   if(errs.length) html+=sec(g.status==='syntax-ok'?'Onde está o erro?':'Onde você errou', errs.map(itemHTML).join(''));
   else if(g.status==='correct') html+=sec('Entendendo sua consulta', `<div class="item ok">${ex.ex||'Cada cláusula fez exatamente o que o pedido exigia.'}</div>`);
   if(g.fixed) html+=sec('Consulta corrigida', codeBlock(g.fixed.sql.trim()) + (g.status==='almost'?'<p class="muted" style="font-size:13px">Reescreva com a correção e verifique de novo para concluir.</p>':''));
-  else if(g.status==='correct' && g.score<10) html+=sec('Versão recomendada', codeBlock(ex.sol));
+  else if(g.status==='correct' && (g.score<10 || g.alt)) html+=sec(g.alt?'Versão de referência':'Versão recomendada', codeBlock(ex.sol));
   else if(!g.done) html+=sec('Consulta corrigida', `<div class="reveal"><p class="muted" style="font-size:13.5px">Tente mais uma vez antes de olhar. Se travar, a solução está aqui.</p><button class="btn btn-line btn-sm" type="button" data-reveal style="justify-self:start">Mostrar solução</button><div hidden data-sol>${codeBlock(ex.sol)}<div class="item ok" style="margin-top:8px">${ex.ex||''}</div></div></div>`);
   // Resultado
   const e=g.exp; let resHTML='';

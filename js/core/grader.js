@@ -155,14 +155,15 @@ function grade(ex, sql){
   if(user.ok && user.noResult && !ex.check) items.push({k:'err',tag:'resultado',title:'Nenhum resultado para conferir',html:'Sua consulta executou, mas não terminou com um <code>SELECT</code> que retorna dados.'});
   if(a.fullJoin) items.push({k:'tip',tag:'dialeto',title:'FULL JOIN não existe no MySQL',html:'Funciona aqui, mas no MySQL você precisa de <code>LEFT JOIN … UNION … RIGHT JOIN</code>.'});
   if(a.dblQuote) items.push({k:'tip',tag:'aspas',title:'Use aspas simples',html:'Para textos, o padrão SQL é aspas simples: <code>\'Químicos\'</code>. Aspas duplas podem ser interpretadas como nome de coluna.'});
-  if((status==='correct'||fixed) && a.missingReq.length) items.push({k:'tip',tag:'requisito',title:'Faltou usar o que o exercício pediu',html:'O resultado bate, mas o exercício pedia: '+a.missingReq.map(r=>'<code>'+esc(r)+'</code>').join(', ')+'. Treinar o comando pedido é o objetivo aqui.'});
+  // Os enunciados não dizem qual comando usar: quem resolve por outro caminho não perde nota, só conhece a alternativa.
+  if((status==='correct'||fixed) && a.missingReq.length) items.push({k:'tip',tag:'alternativa',title:'Outro caminho possível',html:'Você chegou ao resultado certo por outro caminho. A solução de referência usa '+a.missingReq.map(r=>'<code>'+esc(r)+'</code>').join(', ')+'. Compare as duas formas na versão de referência.'});
   /* ---- nota ---- */
   const syntaxKinds=['aspas','parenteses'];
-  if(status==='correct'){ score = 10 - a.missingReq.length - (a.mixed?0.5:0); }
-  else if(fixed){ const onlySyn=fixed.kinds.every(k=>syntaxKinds.includes(k)); status = onlySyn?'syntax-ok':'wrong'; score = onlySyn ? 9 - (a.mixed?0.5:0) - a.missingReq.length : (fixed.kinds.includes('operador')?8: fixed.kinds.includes('top')?8:7); if(!onlySyn) status='almost'; }
+  if(status==='correct'){ score = 10 - (a.mixed?0.5:0); }
+  else if(fixed){ const onlySyn=fixed.kinds.every(k=>syntaxKinds.includes(k)); status = onlySyn?'syntax-ok':'wrong'; score = onlySyn ? 9 - (a.mixed?0.5:0) : (fixed.kinds.includes('operador')?8: fixed.kinds.includes('top')?8:7); if(!onlySyn) status='almost'; }
   else if(status==='wrong'){ score=Math.max(1,Math.round(cmp.overlap*6)); }
   else score=0;
   score=Math.max(status==='error'?0:1,Math.min(10,score));
-  return {status, score, user, exp, cmp, fixed, items, done: status==='correct'||status==='syntax-ok', tags:[...new Set(items.filter(i=>i.k==='err'||i.tag==='precedencia').map(i=>i.tag))]};
+  return {status, score, user, exp, cmp, fixed, items, alt: a.missingReq.length>0, done: status==='correct'||status==='syntax-ok', tags:[...new Set(items.filter(i=>i.k==='err'||i.tag==='precedencia').map(i=>i.tag))]};
 }
 
